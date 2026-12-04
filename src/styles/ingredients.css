@@ -1,0 +1,173 @@
+ .ingredient-section {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+/* Input Section */
+
+.ingredient-search-box {
+  margin-bottom: 25px;
+}
+
+.ingredient-input-wrapper {
+  background-color: #fff;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.ingredient-search-icon {
+  color: #777;
+  padding-left: 10px;
+}
+
+.ingredient-input {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent;
+}
+
+.ingredient-search-btn {
+  background-color: #477a55;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 25px;
+}
+
+.ingredient-search-btn:hover {
+  background-color: #356343;
+  color: white;
+}
+
+/* Error Message */
+
+.ingredient-error {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Pantry Box */
+
+.pantry-box {
+  background-color: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.pantry-header {
+  margin-bottom: 20px;
+}
+
+.pantry-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.pantry-title i {
+  color: #477a55;
+}
+
+.clear-ingredients-btn {
+  color: #dc3545;
+  border: none;
+  font-size: 13px;
+}
+
+.clear-ingredients-btn:hover {
+  color: #b02a37;
+}
+
+/* Ingredients */
+
+.ingredients-list {
+  min-height: 45px;
+  margin-bottom: 20px;
+}
+
+.ingredient-tag {
+  background-color: #eaf3eb;
+  color: #356343;
+  padding: 7px 12px;
+  border-radius: 20px;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.ingredient-remove-btn {
+  border: none;
+  background: transparent;
+  color: #356343;
+  font-size: 19px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.empty-pantry {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Find Recipes Button */
+
+.find-recipes-btn,
+.compact-search-submit {
+  background-color: #477a55;
+  color: white;
+  padding: 12px;
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.find-recipes-btn:hover:not(:disabled),
+.compact-search-submit:hover:not(:disabled) {
+  background-color: #356343;
+  color: white;
+}
+
+.find-recipes-btn:disabled,
+.compact-search-submit:disabled {
+  background-color: #aaa;
+  color: white;
+  cursor: not-allowed;
+}
+
+.compact-search-submit {
+  margin-top: 15px;
+}
+
+/* Compact Variant */
+
+.ingredient-compact {
+  max-width: 650px;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+  .ingredient-input-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .ingredient-input {
+    min-width: 0;
+  }
+
+  .ingredient-search-btn {
+    width: 100%;
+  }
+
+  .pantry-box {
+    padding: 15px;
+  }
+
+  .pantry-title {
+    font-size: 16px;
+  }
+}
