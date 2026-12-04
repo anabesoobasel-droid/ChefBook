@@ -1,0 +1,49 @@
+
+:root {
+  /* Main Colors */
+  --color-background: #FAF8F2;
+  --color-primary: #718B65;
+  --color-primary-dark: #344E41;
+  --color-surface: #FFFFFF;
+  --color-beige: #EDE7D9;
+
+  /* Text Colors */
+  --color-text: #344E41;
+  --color-text-light: #718075;
+
+  /* Borders & Shadows */
+  --color-border: #E5E0D5;
+  --shadow-card: 0 4px 20px rgba(52, 78, 65, 0.08);
+
+  /* Border Radius */
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+
+  /* Spacing */
+  --spacing-small: 8px;
+  --spacing-medium: 16px;
+  --spacing-large: 32px;
+
+  /* Fonts */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+}
+/* DARK MODE - Elegant Forest Night */
+
+:root[data-theme='dark'] {
+  /* Main Colors */
+  --color-background: #17251E;
+  --color-primary: #A9BD9A;
+  --color-primary-dark: #E8EFE5;
+  --color-surface: #26382D;
+  --color-beige: #34483A;
+
+  /* Text Colors */
+  --color-text: #F0F0E6;
+  --color-text-light: #C2CEC0;
+
+  /* Borders & Shadows */
+  --color-border: #405542;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+}

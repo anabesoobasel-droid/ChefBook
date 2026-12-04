@@ -1,0 +1,35 @@
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+
+import Home from './pages/Home'
+import Recipes from './pages/Recipes'
+import RecipeDetails from './pages/RecipeDetails'
+import Favorites from './pages/Favorites'
+
+import './styles/global.css'
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div className="app-layout">
+        <Navbar />
+
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/recipes" element={<Recipes />} />
+            <Route path="/recipes/:id" element={<RecipeDetails />} />
+            <Route path="/favorites" element={<Favorites />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
+    </BrowserRouter>
+  )
+}
+
+export default App
