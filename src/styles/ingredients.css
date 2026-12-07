@@ -1,0 +1,288 @@
+
+/* =========================================
+   CHEFBOOK — INGREDIENT INPUT
+   ========================================= */
+
+/* Main component: scoped to avoid Home section conflict */
+
+.ingredient-search-card > .ingredient-section {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   INPUT AREA
+   ========================================= */
+
+.ingredient-search-box {
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.ingredient-input-wrapper {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px 9px 18px;
+  background: #fff;
+  border: 1px solid #dedfd7;
+  border-radius: 13px;
+  box-sizing: border-box;
+}
+
+.ingredient-search-icon {
+  flex-shrink: 0;
+  color: #718b65;
+  font-size: 18px;
+}
+
+.ingredient-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  padding: 8px 5px;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #344e41 !important;
+  font-family: inherit;
+  font-size: 14px;
+  pointer-events: auto;
+}
+
+.ingredient-input::placeholder {
+  color: #999b91;
+  opacity: 1;
+}
+
+.ingredient-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.ingredient-search-btn {
+  flex-shrink: 0;
+  min-width: 85px;
+  min-height: 44px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #718b65;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ingredient-search-btn:hover {
+  background: #344e41;
+  color: #fff;
+}
+
+/* =========================================
+   ERROR
+   ========================================= */
+
+.ingredient-error {
+  margin: 9px 4px 0;
+  color: #dc3545;
+  font-size: 13px;
+}
+
+/* =========================================
+   PANTRY BOX
+   ========================================= */
+
+.pantry-box {
+  width: 100%;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e7e6df;
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+.pantry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pantry-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #344e41;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pantry-title i {
+  color: #718b65;
+  font-size: 19px;
+}
+
+.clear-ingredients-btn {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border: none;
+  background: transparent;
+  color: #dc5353;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.clear-ingredients-btn:hover {
+  color: #b02a37;
+}
+
+/* =========================================
+   INGREDIENTS LIST
+   ========================================= */
+
+.pantry-content {
+  width: 100%;
+}
+
+.ingredients-list {
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.empty-pantry {
+  width: 100%;
+  margin: 0;
+  padding: 18px 10px;
+  color: #999b91;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.ingredient-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #edf1e8;
+  color: #344e41;
+  font-size: 14px;
+}
+
+.ingredient-remove-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #718b65;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* =========================================
+   FIND RECIPES
+   ========================================= */
+
+.find-recipes-btn,
+.compact-search-submit {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #718b65;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.find-recipes-btn:hover:not(:disabled),
+.compact-search-submit:hover:not(:disabled) {
+  background: #344e41;
+  color: #fff;
+}
+
+.find-recipes-btn:disabled,
+.compact-search-submit:disabled {
+  background: #c4c9bd;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.compact-search-submit {
+  margin-top: 15px;
+}
+
+/* =========================================
+   COMPACT VARIANT
+   ========================================= */
+
+.ingredient-compact {
+  width: 100%;
+  max-width: 650px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 576px) {
+  .ingredient-input-wrapper {
+    gap: 8px;
+    padding: 8px 9px;
+  }
+
+  .ingredient-input {
+    font-size: 13px;
+  }
+
+  .ingredient-search-btn {
+    min-width: 65px;
+    padding: 9px 13px;
+  }
+
+  .pantry-box {
+    padding: 17px;
+  }
+
+  .pantry-title {
+    font-size: 15px;
+  }
+
+  .empty-pantry {
+    padding: 15px 5px;
+  }
+}
+
+/* Dark Mode - Ingredient Input Text */
+
+:root[data-theme='dark'] .ingredient-input {
+  color: #ffffff !important;
+  caret-color: #ffffff;
+}
+
+:root[data-theme='dark'] .ingredient-input::placeholder {
+  color: #bfc8b8 !important;
+  opacity: 1;
+}

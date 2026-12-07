@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Heart, ChefHat, Moon, Sun } from 'lucide-react'
+import { Heart, ChefHat, Moon, Sun, Compass } from 'lucide-react'
 import './Navbar.css'
 
 function Navbar() {
@@ -43,6 +43,11 @@ function Navbar() {
 
           <NavLink to="/recipes">
             Recipes
+          </NavLink>
+
+          <NavLink to="/explore" className="explore-link">
+            <Compass size={17} />
+            Explore
           </NavLink>
 
           <NavLink to="/favorites" className="favorites-link">

@@ -1,0 +1,488 @@
+
+/* =========================================
+   CHEFBOOK - RECIPES PAGE
+========================================= */
+
+.recipes-page {
+  min-height: 100vh;
+  padding: 55px 7%;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Header */
+
+.recipes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 45px 50px;
+  margin-bottom: 30px;
+  border-radius: 22px;
+  background: var(--color-beige);
+}
+
+.recipes-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.recipes-header h1 {
+  margin: 0 0 14px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+}
+
+.recipes-header h1 span {
+  color: var(--color-primary);
+}
+
+.recipes-header-content p {
+  max-width: 550px;
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.recipes-header-icon {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Ingredient Summary */
+
+.recipes-search-summary {
+  padding: 27px 30px;
+  margin-bottom: 55px;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.recipes-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.recipes-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--color-beige);
+  color: var(--color-primary);
+}
+
+.recipes-summary-heading h2 {
+  margin: 0 0 4px;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.recipes-summary-heading p {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.recipes-ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.recipes-ingredient-tag {
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: var(--color-beige);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.recipes-no-ingredients {
+  color: var(--color-text-light);
+  font-size: 14px;
+}
+
+.recipes-edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.recipes-edit-link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Results Heading */
+
+.recipes-results-section {
+  padding-bottom: 50px;
+}
+
+.recipes-results-heading {
+  margin-bottom: 25px;
+}
+
+.recipes-section-eyebrow {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.recipes-results-heading h2 {
+  margin: 8px 0;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+}
+
+.recipes-results-heading p {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 14px;
+}
+
+/* Recipe Cards Grid */
+
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.meal-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.meal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.meal-card-image-link {
+  display: block;
+  height: 215px;
+  overflow: hidden;
+  background: var(--color-beige);
+}
+
+.meal-card-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.meal-card:hover .meal-card-image {
+  transform: scale(1.05);
+}
+
+.meal-card-content {
+  padding: 21px;
+}
+
+.meal-card-content h3 {
+  min-height: 50px;
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.meal-card-area {
+  margin: 0 0 20px;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.meal-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.meal-card-link:hover {
+  background: var(--color-primary-dark);
+  color: white;
+}
+
+/* Loading / Error State */
+
+.recipes-status-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.recipes-status-state > svg {
+  margin-bottom: 18px;
+  color: var(--color-primary);
+}
+
+.recipes-status-state h3 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+.recipes-status-state p {
+  max-width: 450px;
+  margin: 0 0 20px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.recipes-spinner {
+  animation: recipes-spin 1s linear infinite;
+}
+
+@keyframes recipes-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.recipes-error-state > svg {
+  color: #d97757;
+}
+
+/* Empty State */
+
+.recipes-empty-state {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.recipes-empty-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--color-beige);
+  color: var(--color-primary);
+}
+
+.recipes-empty-state h3 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+.recipes-empty-state p {
+  max-width: 420px;
+  margin: 0 0 22px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.recipes-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.recipes-back-btn:hover {
+  background: var(--color-primary-dark);
+  color: white;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+:root[data-theme='dark'] .recipes-header {
+  background: var(--color-surface);
+}
+
+:root[data-theme='dark'] .recipes-ingredient-tag {
+  background: var(--color-beige);
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] .recipes-summary-icon,
+:root[data-theme='dark'] .recipes-empty-icon {
+  background: var(--color-beige);
+}
+
+:root[data-theme='dark'] .meal-card {
+  background: var(--color-surface);
+}
+
+/* Match Home Find Recipes button in Dark Mode */
+
+:root[data-theme='dark'] .recipes-back-btn {
+  background: #A9BD91;
+  color: #20271D;
+  border: 1px solid #A9BD91;
+  box-shadow: 0 5px 18px rgba(169, 189, 145, 0.15);
+}
+
+:root[data-theme='dark'] .recipes-back-btn svg {
+  color: #20271D;
+  stroke: #20271D;
+}
+
+:root[data-theme='dark'] .recipes-back-btn:hover {
+  background: #C0D2A9;
+  color: #20271D;
+  border-color: #C0D2A9;
+}
+
+/* Keep recipe cards consistent */
+
+/* Match Home Find Recipes button in Dark Mode */
+
+:root[data-theme='dark'] .meal-card-link {
+  background: #A9BD91;
+  color: #20271D;
+  border: 1px solid #A9BD91;
+  box-shadow: 0 5px 18px rgba(169, 189, 145, 0.15);
+}
+
+:root[data-theme='dark'] .meal-card-link svg {
+  color: #20271D;
+  stroke: #20271D;
+}
+
+:root[data-theme='dark'] .meal-card-link:hover {
+  background: #C0D2A9;
+  color: #20271D;
+  border-color: #C0D2A9;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .recipes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .recipes-page {
+    padding: 35px 5%;
+  }
+
+  .recipes-header {
+    padding: 30px 25px;
+  }
+
+  .recipes-header-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .recipes-search-summary {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-card-image-link {
+    height: 230px;
+  }
+}
+
+@media (max-width: 500px) {
+  .recipes-header {
+    padding: 25px 20px;
+  }
+
+  .recipes-header-icon {
+    display: none;
+  }
+
+  .recipes-header h1 {
+    font-size: 32px;
+  }
+
+  .recipes-results-heading h2 {
+    font-size: 25px;
+  }
+}

@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import Recipes from './pages/Recipes'
 import RecipeDetails from './pages/RecipeDetails'
 import Favorites from './pages/Favorites'
+import ExploreRecipes from './pages/ExploreRecipes'
 
 import './styles/global.css'
 
@@ -22,6 +23,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/recipes" element={<Recipes />} />
             <Route path="/recipes/:id" element={<RecipeDetails />} />
+            <Route path="/explore" element={<ExploreRecipes />} />
             <Route path="/favorites" element={<Favorites />} />
           </Routes>
         </main>

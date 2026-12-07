@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,6 +10,7 @@ import {
   Sparkles,
   ChefHat,
 } from 'lucide-react'
+import IngredientInput from '../components/IngredientInput'
 import './Home.css'
 
 const steps = [
@@ -34,9 +35,16 @@ const steps = [
 ]
 
 function Home() {
+  const navigate = useNavigate()
+
+  function handleIngredientSearch(ingredients) {
+    navigate('/recipes', {
+      state: { ingredients },
+    })
+  }
+
   return (
     <div className="home-page">
-
       {/* HERO */}
       <section className="home-hero">
         <div className="hero-content">
@@ -120,25 +128,10 @@ function Home() {
         </div>
 
         <div className="ingredient-search-card">
-          <div className="search-card-icon">
-            <Search size={25} />
-          </div>
-
-          <div className="search-card-content">
-            <h3>Start with your ingredients</h3>
-            <p>
-              Add the ingredients you have available and let
-              ChefBook help you discover what you can make.
-            </p>
-            <span className="search-card-hint">
-              Your ingredient search experience starts here
-            </span>
-          </div>
-
-          <Link to="/recipes" className="search-card-link">
-            Explore recipes
-            <ArrowUpRight size={19} />
-          </Link>
+          <IngredientInput
+            variant="home"
+            onSearch={handleIngredientSearch}
+          />
         </div>
       </section>
 
@@ -197,7 +190,6 @@ function Home() {
           </Link>
         </div>
       </section>
-
     </div>
   )
 }
