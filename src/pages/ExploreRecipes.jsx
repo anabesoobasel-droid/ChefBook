@@ -12,6 +12,8 @@ import {
   ArrowRight,
   ChefHat,
   X,
+  RefreshCw,
+  RotateCcw,
 } from 'lucide-react'
 
 import {
@@ -25,26 +27,116 @@ import {
 
 import './ExploreRecipes.css'
 
+const EXPLORE_STORAGE_KEY = 'chefbook_explore_state'
+const EXPLORE_SCROLL_KEY = 'chefbook_explore_scroll'
+
+function readExploreState() {
+  try {
+    const savedState = sessionStorage.getItem(EXPLORE_STORAGE_KEY)
+    return savedState ? JSON.parse(savedState) : null
+  } catch {
+    return null
+  }
+}
+
 function ExploreRecipes() {
   const navigate = useNavigate()
   const requestId = useRef(0)
 
-  const [categories, setCategories] = useState([])
-  const [areas, setAreas] = useState([])
-  const [recipes, setRecipes] = useState([])
+  const [initialState] = useState(readExploreState)
 
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('')
-  const [selectedArea, setSelectedArea] = useState('')
-  const [resultTitle, setResultTitle] = useState('')
+  const [categories, setCategories] = useState(
+    Array.isArray(initialState?.categories)
+      ? initialState.categories
+      : []
+  )
 
-  const [loading, setLoading] = useState(true)
+  const [areas, setAreas] = useState(
+    Array.isArray(initialState?.areas)
+      ? initialState.areas
+      : []
+  )
+
+  const [recipes, setRecipes] = useState(
+    Array.isArray(initialState?.recipes)
+      ? initialState.recipes
+      : []
+  )
+
+  const [searchTerm, setSearchTerm] = useState(
+    initialState?.searchTerm || ''
+  )
+
+  const [selectedCategory, setSelectedCategory] = useState(
+    initialState?.selectedCategory || ''
+  )
+
+  const [selectedArea, setSelectedArea] = useState(
+    initialState?.selectedArea || ''
+  )
+
+  const [resultTitle, setResultTitle] = useState(
+    initialState?.resultTitle || ''
+  )
+
+  const [loading, setLoading] = useState(
+    !(initialState?.categories?.length && initialState?.areas?.length)
+  )
+
   const [searching, setSearching] = useState(false)
-  const [hasSearched, setHasSearched] = useState(false)
+
+  const [hasSearched, setHasSearched] = useState(
+    Boolean(initialState?.hasSearched)
+  )
+
   const [error, setError] = useState('')
 
+  const hasCachedBrowseData = Boolean(
+    initialState?.categories?.length &&
+    initialState?.areas?.length
+  )
+
+  // Save Explore state
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        EXPLORE_STORAGE_KEY,
+        JSON.stringify({
+          categories,
+          areas,
+          recipes,
+          searchTerm,
+          selectedCategory,
+          selectedArea,
+          resultTitle,
+          hasSearched,
+        })
+      )
+    } catch (err) {
+      console.error('Could not save Explore state:', err)
+    }
+  }, [
+    categories,
+    areas,
+    recipes,
+    searchTerm,
+    selectedCategory,
+    selectedArea,
+    resultTitle,
+    hasSearched,
+  ])
+
+  // Load categories and cuisines
   useEffect(() => {
     let isMounted = true
+
+    if (hasCachedBrowseData) {
+      setLoading(false)
+
+      return () => {
+        isMounted = false
+      }
+    }
 
     async function loadExploreData() {
       try {
@@ -77,9 +169,38 @@ function ExploreRecipes() {
 
     return () => {
       isMounted = false
-      requestId.current += 1
     }
-  }, [])
+  }, [hasCachedBrowseData])
+
+  // Restore previous scroll position
+  useEffect(() => {
+    if (loading) return
+
+    try {
+      const savedScroll = sessionStorage.getItem(EXPLORE_SCROLL_KEY)
+
+      if (savedScroll !== null) {
+        window.requestAnimationFrame(() => {
+          window.scrollTo(0, Number(savedScroll))
+        })
+
+        sessionStorage.removeItem(EXPLORE_SCROLL_KEY)
+      }
+    } catch (err) {
+      console.error('Could not restore Explore scroll:', err)
+    }
+  }, [loading])
+
+  function saveExploreScroll() {
+    try {
+      sessionStorage.setItem(
+        EXPLORE_SCROLL_KEY,
+        String(window.scrollY)
+      )
+    } catch (err) {
+      console.error('Could not save Explore scroll:', err)
+    }
+  }
 
   async function runRecipeSearch(searchFunction, title) {
     const currentRequest = ++requestId.current
@@ -149,6 +270,64 @@ function ExploreRecipes() {
     )
   }
 
+  // Refresh the currently selected search
+  async function handleRefresh() {
+    if (searching || !hasSearched) return
+
+    if (selectedCategory) {
+      await runRecipeSearch(
+        () => searchRecipesByCategory(selectedCategory),
+        selectedCategory
+      )
+      return
+    }
+
+    if (selectedArea) {
+      await runRecipeSearch(
+        () => searchRecipesByArea(selectedArea),
+        `${selectedArea} Cuisine`
+      )
+      return
+    }
+
+    const cleanSearchTerm = searchTerm.trim()
+
+    if (cleanSearchTerm) {
+      await runRecipeSearch(
+        () => searchRecipesByName(cleanSearchTerm),
+        `Results for "${cleanSearchTerm}"`
+      )
+      return
+    }
+
+    setError('Choose a category, cuisine, or search term to refresh.')
+  }
+
+  // Reset all Explore filters and results
+  function handleReset() {
+    requestId.current += 1
+
+    setRecipes([])
+    setSearchTerm('')
+    setSelectedCategory('')
+    setSelectedArea('')
+    setResultTitle('')
+    setHasSearched(false)
+    setSearching(false)
+    setError('')
+
+    try {
+      sessionStorage.removeItem(EXPLORE_SCROLL_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
+  }
+
   async function handleRandomRecipe() {
     if (searching) return
 
@@ -163,6 +342,7 @@ function ExploreRecipes() {
       if (currentRequest !== requestId.current) return
 
       if (recipe?.idMeal) {
+        saveExploreScroll()
         navigate(`/recipes/${recipe.idMeal}`)
       } else {
         setError('No random recipe was found. Please try again.')
@@ -176,19 +356,6 @@ function ExploreRecipes() {
         setSearching(false)
       }
     }
-  }
-
-  function clearResults() {
-    requestId.current += 1
-
-    setRecipes([])
-    setSearchTerm('')
-    setSelectedCategory('')
-    setSelectedArea('')
-    setResultTitle('')
-    setHasSearched(false)
-    setSearching(false)
-    setError('')
   }
 
   const hasResults = recipes.length > 0
@@ -213,41 +380,42 @@ function ExploreRecipes() {
             explore different cuisines, and discover new favorites.
           </p>
 
-          
-<form className="explore-search-form ingredient-input-wrapper" onSubmit={handleNameSearch}>
-  <Search size={21} className="ingredient-search-icon" />
+          <form
+            className="explore-search-form ingredient-input-wrapper"
+            onSubmit={handleNameSearch}
+          >
+            <Search size={21} className="ingredient-search-icon" />
 
-  <input
-    type="text"
-    className="ingredient-input"
-    value={searchTerm}
-    onChange={(event) => setSearchTerm(event.target.value)}
-    placeholder="Search for a recipe..."
-    aria-label="Search recipes by name"
-    disabled={searching}
-  />
+            <input
+              type="text"
+              className="ingredient-input"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search for a recipe..."
+              aria-label="Search recipes by name"
+              disabled={searching}
+            />
 
-  {searchTerm && (
-    <button
-      type="button"
-      className="explore-input-clear"
-      onClick={() => setSearchTerm('')}
-      aria-label="Clear search input"
-      disabled={searching}
-    >
-      <X size={17} />
-    </button>
-  )}
+            {searchTerm && (
+              <button
+                type="button"
+                className="explore-input-clear"
+                onClick={() => setSearchTerm('')}
+                aria-label="Clear search input"
+                disabled={searching}
+              >
+                <X size={17} />
+              </button>
+            )}
 
-  <button
-    type="submit"
-    className="explore-search-btn ingredient-search-btn"
-    disabled={searching || !searchTerm.trim()}
-  >
-    {searching ? 'Searching...' : 'Search'}
-  </button>
-</form>
-
+            <button
+              type="submit"
+              className="explore-search-btn ingredient-search-btn"
+              disabled={searching || !searchTerm.trim()}
+            >
+              {searching ? 'Searching...' : 'Search'}
+            </button>
+          </form>
 
           <button
             type="button"
@@ -256,7 +424,10 @@ function ExploreRecipes() {
             disabled={searching}
           >
             {searching ? (
-              <LoaderCircle className="explore-button-spinner" size={17} />
+              <LoaderCircle
+                className="explore-button-spinner"
+                size={17}
+              />
             ) : (
               <Shuffle size={17} />
             )}
@@ -288,7 +459,9 @@ function ExploreRecipes() {
       <section className="explore-section">
         <div className="explore-section-heading">
           <div>
-            <span className="explore-section-label">FIND YOUR FAVORITE</span>
+            <span className="explore-section-label">
+              FIND YOUR FAVORITE
+            </span>
             <h2>Browse Categories</h2>
             <p>Explore recipes by food type.</p>
           </div>
@@ -307,12 +480,18 @@ function ExploreRecipes() {
               <button
                 type="button"
                 className={`explore-category-card ${
-                  selectedCategory === category.strCategory ? 'active' : ''
+                  selectedCategory === category.strCategory
+                    ? 'active'
+                    : ''
                 }`}
                 key={category.idCategory}
-                onClick={() => handleCategoryClick(category.strCategory)}
+                onClick={() =>
+                  handleCategoryClick(category.strCategory)
+                }
                 disabled={searching}
-                aria-pressed={selectedCategory === category.strCategory}
+                aria-pressed={
+                  selectedCategory === category.strCategory
+                }
               >
                 <img
                   src={category.strCategoryThumb}
@@ -336,7 +515,9 @@ function ExploreRecipes() {
       <section className="explore-section explore-cuisines-section">
         <div className="explore-section-heading">
           <div>
-            <span className="explore-section-label">TASTE THE WORLD</span>
+            <span className="explore-section-label">
+              TASTE THE WORLD
+            </span>
             <h2>Explore by Cuisine</h2>
             <p>Discover dishes from different countries.</p>
           </div>
@@ -378,18 +559,39 @@ function ExploreRecipes() {
         <section className="explore-results-section">
           <div className="explore-results-heading">
             <div>
-              <span className="explore-section-label">YOUR DISCOVERY</span>
+              <span className="explore-section-label">
+                YOUR DISCOVERY
+              </span>
               <h2>{resultTitle || 'Recipes'}</h2>
             </div>
 
-            <button
-              type="button"
-              className="explore-clear-btn"
-              onClick={clearResults}
-              disabled={searching}
-            >
-              Clear results
-            </button>
+            <div className="explore-results-actions">
+              <button
+                type="button"
+                className="explore-refresh-btn"
+                onClick={handleRefresh}
+                disabled={searching || !hasSearched}
+              >
+                {searching ? (
+                  <LoaderCircle
+                    size={17}
+                    className="explore-button-spinner"
+                  />
+                ) : (
+                  <RefreshCw size={17} />
+                )}
+                Refresh
+              </button>
+
+              <button
+                type="button"
+                className="explore-reset-btn"
+                onClick={handleReset}
+              >
+                <RotateCcw size={17} />
+                Reset
+              </button>
+            </div>
           </div>
 
           {searching ? (
@@ -400,16 +602,21 @@ function ExploreRecipes() {
           ) : hasResults ? (
             <>
               <p className="explore-results-count">
-                {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'} found
+                {recipes.length}{' '}
+                {recipes.length === 1 ? 'recipe' : 'recipes'} found
               </p>
 
               <div className="explore-recipe-grid">
                 {recipes.map((recipe) => (
-                  <article className="explore-recipe-card" key={recipe.idMeal}>
+                  <article
+                    className="explore-recipe-card"
+                    key={recipe.idMeal}
+                  >
                     <Link
                       to={`/recipes/${recipe.idMeal}`}
                       className="explore-recipe-image"
                       aria-label={`View ${recipe.strMeal}`}
+                      onClick={saveExploreScroll}
                     >
                       <img
                         src={recipe.strMealThumb}
@@ -424,6 +631,7 @@ function ExploreRecipes() {
                       <Link
                         to={`/recipes/${recipe.idMeal}`}
                         className="explore-view-recipe"
+                        onClick={saveExploreScroll}
                       >
                         View Recipe
                         <ArrowRight size={17} />

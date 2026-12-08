@@ -1,6 +1,6 @@
 
-import { useEffect, useState } from 'react'
-import { useLocation, Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import {
   ChefHat,
   Search,
@@ -9,40 +9,131 @@ import {
   LoaderCircle,
   AlertCircle,
   ArrowRight,
+  RefreshCw,
+  RotateCcw,
 } from 'lucide-react'
+
 import { searchRecipesByIngredient } from '../services/recipeAPI'
 import './Recipes.css'
 
+const RECIPES_STORAGE_KEY = 'chefbook_recipes_state'
+const RECIPES_SCROLL_KEY = 'chefbook_recipes_scroll'
+
+function cleanIngredients(values) {
+  return (Array.isArray(values) ? values : [])
+    .map((ingredient) => String(ingredient ?? '').trim())
+    .filter(Boolean)
+}
+
+function readSavedRecipes() {
+  try {
+    const saved = sessionStorage.getItem(RECIPES_STORAGE_KEY)
+    if (!saved) return null
+
+    const parsed = JSON.parse(saved)
+
+    if (
+      !Array.isArray(parsed.ingredients) ||
+      !Array.isArray(parsed.recipes) ||
+      typeof parsed.ingredientKey !== 'string'
+    ) {
+      return null
+    }
+
+    return parsed
+  } catch {
+    return null
+  }
+}
+
 function Recipes() {
   const location = useLocation()
-  const ingredients = location.state?.ingredients || []
-  const ingredientKey = JSON.stringify(ingredients)
+  const navigate = useNavigate()
+  const scrollRestored = useRef(false)
 
-  const [recipes, setRecipes] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const incomingIngredients = Array.isArray(
+    location.state?.ingredients
+  )
+    ? cleanIngredients(location.state.ingredients)
+    : null
 
-  useEffect(() => {
-    let isActive = true
+  const [pageState, setPageState] = useState(() => {
+    const saved = readSavedRecipes()
 
-    async function fetchRecipes() {
-      const selectedIngredients = JSON.parse(ingredientKey)
-        .map((ingredient) => ingredient.trim())
-        .filter(Boolean)
+    if (incomingIngredients !== null) {
+      const newKey = JSON.stringify(incomingIngredients)
 
-      if (selectedIngredients.length === 0) {
-        setRecipes([])
-        setError('')
-        setLoading(false)
-        return
+      if (
+        saved?.ingredientKey === newKey &&
+        saved?.hasLoaded === true
+      ) {
+        return {
+          ...saved,
+          ingredients: incomingIngredients,
+        }
       }
 
-      setLoading(true)
-      setError('')
-      setRecipes([])
+      return {
+        ingredients: incomingIngredients,
+        ingredientKey: newKey,
+        recipes: [],
+        hasLoaded: incomingIngredients.length === 0,
+        error: '',
+      }
+    }
 
+    return saved || {
+      ingredients: [],
+      ingredientKey: '[]',
+      recipes: [],
+      hasLoaded: true,
+      error: '',
+    }
+  })
+
+  const {
+    ingredients,
+    recipes,
+    error,
+    hasLoaded,
+    ingredientKey,
+  } = pageState
+
+  const loading = !hasLoaded
+
+  // Save the current page state
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        RECIPES_STORAGE_KEY,
+        JSON.stringify(pageState)
+      )
+    } catch (err) {
+      console.error('Could not save Recipes state:', err)
+    }
+  }, [pageState])
+
+  // Fetch recipes when needed
+  useEffect(() => {
+    if (hasLoaded) return
+
+    const selectedIngredients = cleanIngredients(ingredients)
+
+    if (selectedIngredients.length === 0) {
+      setPageState((previous) => ({
+        ...previous,
+        recipes: [],
+        error: '',
+        hasLoaded: true,
+      }))
+      return
+    }
+
+    let isActive = true
+    const requestedKey = ingredientKey
+
+    async function fetchRecipes() {
       try {
-        // Search separately for each ingredient
         const results = await Promise.all(
           selectedIngredients.map((ingredient) =>
             searchRecipesByIngredient(ingredient)
@@ -51,7 +142,6 @@ function Recipes() {
 
         if (!isActive) return
 
-        // Keep recipes that appeared in every ingredient search
         const firstResults = results[0] || []
 
         const matchingRecipes = firstResults.filter((recipe) =>
@@ -62,17 +152,35 @@ function Recipes() {
           )
         )
 
-        setRecipes(matchingRecipes)
+        setPageState((previous) => {
+          if (previous.ingredientKey !== requestedKey) {
+            return previous
+          }
+
+          return {
+            ...previous,
+            recipes: matchingRecipes,
+            error: '',
+            hasLoaded: true,
+          }
+        })
       } catch (err) {
-        if (isActive) {
-          setError(
-            err.message || 'Something went wrong while loading recipes.'
-          )
-        }
-      } finally {
-        if (isActive) {
-          setLoading(false)
-        }
+        if (!isActive) return
+
+        setPageState((previous) => {
+          if (previous.ingredientKey !== requestedKey) {
+            return previous
+          }
+
+          return {
+            ...previous,
+            recipes: [],
+            error:
+              err.message ||
+              'Something went wrong while loading recipes.',
+            hasLoaded: true,
+          }
+        })
       }
     }
 
@@ -81,7 +189,128 @@ function Recipes() {
     return () => {
       isActive = false
     }
-  }, [ingredientKey])
+  }, [ingredientKey, hasLoaded])
+
+  // Restore scroll position after the results are ready
+  useEffect(() => {
+    if (!hasLoaded || scrollRestored.current) return
+
+    try {
+      const savedScroll = sessionStorage.getItem(
+        RECIPES_SCROLL_KEY
+      )
+
+      if (savedScroll !== null) {
+        const position = Number(savedScroll)
+
+        window.requestAnimationFrame(() => {
+          window.scrollTo(
+            0,
+            Number.isFinite(position) ? position : 0
+          )
+        })
+      }
+    } catch (err) {
+      console.error('Could not restore Recipes scroll:', err)
+    }
+
+    scrollRestored.current = true
+  }, [hasLoaded])
+
+  // Keep track of the current scroll position
+  useEffect(() => {
+    function saveScroll() {
+      try {
+        sessionStorage.setItem(
+          RECIPES_SCROLL_KEY,
+          String(window.scrollY)
+        )
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    window.addEventListener('scroll', saveScroll, {
+      passive: true,
+    })
+
+    return () => {
+      window.removeEventListener('scroll', saveScroll)
+    }
+  }, [])
+
+  function handleRecipeClick() {
+    try {
+      sessionStorage.setItem(
+        RECIPES_SCROLL_KEY,
+        String(window.scrollY)
+      )
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  // Refresh the same ingredients from the API
+  function handleRefresh() {
+    if (loading || ingredients.length === 0) return
+
+    setPageState((previous) => ({
+      ...previous,
+      error: '',
+      hasLoaded: false,
+    }))
+  }
+
+  // Reset the page and clear the saved search
+  function handleReset() {
+    const emptyState = {
+      ingredients: [],
+      ingredientKey: '[]',
+      recipes: [],
+      hasLoaded: true,
+      error: '',
+    }
+
+    try {
+      sessionStorage.removeItem(RECIPES_STORAGE_KEY)
+      sessionStorage.removeItem(RECIPES_SCROLL_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+
+    // Clear old navigation state so it doesn't restore old ingredients
+    navigate(
+      {
+        pathname: location.pathname,
+        search: location.search,
+        hash: location.hash,
+      },
+      {
+        replace: true,
+        state: null,
+      }
+    )
+
+    setPageState(emptyState)
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
+  }
+
+  function handleRetry() {
+    setPageState((previous) => ({
+      ...previous,
+      error: '',
+      hasLoaded: false,
+    }))
+  }
+
+  const canReset =
+    ingredients.length > 0 ||
+    recipes.length > 0 ||
+    Boolean(error)
 
   return (
     <main className="recipes-page">
@@ -156,12 +385,40 @@ function Recipes() {
             <span className="recipes-section-eyebrow">
               YOUR NEXT MEAL
             </span>
+
             <h2>Matching recipes</h2>
+
             <p>
               {loading
                 ? 'Finding recipes for your ingredients...'
                 : `${recipes.length} matching recipes found`}
             </p>
+          </div>
+
+          <div className="recipes-results-actions">
+            <button
+              type="button"
+              className="recipes-refresh-btn"
+              onClick={handleRefresh}
+              disabled={loading || ingredients.length === 0}
+            >
+              {loading ? (
+                <LoaderCircle size={17} className="recipes-button-spinner" />
+              ) : (
+                <RefreshCw size={17} />
+              )}
+              Refresh
+            </button>
+
+            <button
+              type="button"
+              className="recipes-reset-btn"
+              onClick={handleReset}
+              disabled={!canReset || loading}
+            >
+              <RotateCcw size={17} />
+              Reset
+            </button>
           </div>
         </div>
 
@@ -170,7 +427,9 @@ function Recipes() {
           <div className="recipes-status-state">
             <LoaderCircle className="recipes-spinner" size={38} />
             <h3>Finding delicious recipes...</h3>
-            <p>Please wait while we search for your ingredients.</p>
+            <p>
+              Please wait while we search for your ingredients.
+            </p>
           </div>
         )}
 
@@ -180,10 +439,11 @@ function Recipes() {
             <AlertCircle size={38} />
             <h3>Couldn't load recipes</h3>
             <p>{error}</p>
+
             <button
               type="button"
               className="recipes-back-btn"
-              onClick={() => window.location.reload()}
+              onClick={handleRetry}
             >
               Try again
             </button>
@@ -198,9 +458,14 @@ function Recipes() {
             </div>
 
             <h3>No ingredients selected</h3>
-            <p>Add ingredients first to discover matching recipes.</p>
+            <p>
+              Add ingredients first to discover matching recipes.
+            </p>
 
-            <Link to="/#ingredient-search" className="recipes-back-btn">
+            <Link
+              to="/#ingredient-search"
+              className="recipes-back-btn"
+            >
               <Search size={17} />
               Search with ingredients
             </Link>
@@ -208,23 +473,29 @@ function Recipes() {
         )}
 
         {/* No results */}
-        {!loading && !error && ingredients.length > 0 && recipes.length === 0 && (
-          <div className="recipes-empty-state">
-            <div className="recipes-empty-icon">
-              <ChefHat size={38} />
+        {!loading &&
+          !error &&
+          ingredients.length > 0 &&
+          recipes.length === 0 && (
+            <div className="recipes-empty-state">
+              <div className="recipes-empty-icon">
+                <ChefHat size={38} />
+              </div>
+
+              <h3>No matching recipes found</h3>
+              <p>
+                Try using fewer ingredients or different ingredient names.
+              </p>
+
+              <Link
+                to="/#ingredient-search"
+                className="recipes-back-btn"
+              >
+                <Search size={17} />
+                Edit ingredients
+              </Link>
             </div>
-
-            <h3>No matching recipes found</h3>
-            <p>
-              Try using fewer ingredients or different ingredient names.
-            </p>
-
-            <Link to="/#ingredient-search" className="recipes-back-btn">
-              <Search size={17} />
-              Edit ingredients
-            </Link>
-          </div>
-        )}
+          )}
 
         {/* Recipe Results */}
         {!loading && !error && recipes.length > 0 && (
@@ -234,6 +505,7 @@ function Recipes() {
                 <Link
                   to={`/recipes/${recipe.idMeal}`}
                   className="meal-card-image-link"
+                  onClick={handleRecipeClick}
                 >
                   <img
                     src={recipe.strMealThumb}
@@ -252,6 +524,7 @@ function Recipes() {
                   <Link
                     to={`/recipes/${recipe.idMeal}`}
                     className="meal-card-link"
+                    onClick={handleRecipeClick}
                   >
                     View Recipe
                     <ArrowRight size={17} />
@@ -262,7 +535,6 @@ function Recipes() {
           </div>
         )}
       </section>
-
     </main>
   )
 }

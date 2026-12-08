@@ -9,7 +9,11 @@ import {
   LoaderCircle,
   AlertCircle,
 } from 'lucide-react'
+
 import { getRecipeDetails } from '../services/recipeAPI'
+import CookingSteps from '../components/CookingSteps'
+import Timer from '../components/Timer'
+
 import './RecipeDetails.css'
 
 // Format and clean recipe preparation instructions
@@ -77,6 +81,7 @@ function RecipeDetails() {
     }
   }
 
+  // Fetch recipe details
   useEffect(() => {
     let isActive = true
 
@@ -219,10 +224,20 @@ function RecipeDetails() {
         </div>
       </section>
 
-      {/* Recipe Content */}
-      <section className="recipe-details-content">
+      {/* Interactive Cooking Steps and Timer */}
+      <CookingSteps
+        steps={instructionSteps}
+        renderAside={({ step, index, total }) => (
+          <Timer
+            stepNumber={index + 1}
+            totalSteps={total}
+            stepText={step}
+          />
+        )}
+      />
 
-        {/* Ingredients */}
+      {/* Recipe Ingredients */}
+      <section className="recipe-details-content">
         <div className="recipe-ingredients-section">
           <div className="recipe-details-section-heading">
             <span className="recipe-details-section-icon">
@@ -236,55 +251,25 @@ function RecipeDetails() {
           </div>
 
           <div className="recipe-ingredients-list">
-            {ingredients.map((item, index) => (
-              <div className="recipe-ingredient-item" key={index}>
-                <span className="recipe-ingredient-number">
-                  {index + 1}
-                </span>
-
-                <span className="recipe-ingredient-name">
-                  {item.ingredient}
-                </span>
-
-                <span className="recipe-ingredient-measure">
-                  {item.measure || 'To taste'}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Preparation Instructions */}
-        <div className="recipe-instructions-section">
-          <div className="recipe-details-section-heading">
-            <span className="recipe-details-section-icon">
-              <ChefHat size={21} />
-            </span>
-
-            <div>
-              <h2>Preparation</h2>
-              <p>
-                {instructionSteps.length > 0
-                  ? `${instructionSteps.length} preparation steps`
-                  : 'Preparation instructions'}
-              </p>
-            </div>
-          </div>
-
-          <div className="recipe-instructions-content">
-            {instructionSteps.length > 0 ? (
-              instructionSteps.map((step, index) => (
-                <div className="recipe-instruction-step" key={index}>
-                  <span className="recipe-step-number">
+            {ingredients.length > 0 ? (
+              ingredients.map((item, index) => (
+                <div className="recipe-ingredient-item" key={index}>
+                  <span className="recipe-ingredient-number">
                     {index + 1}
                   </span>
 
-                  <p>{step}</p>
+                  <span className="recipe-ingredient-name">
+                    {item.ingredient}
+                  </span>
+
+                  <span className="recipe-ingredient-measure">
+                    {item.measure || 'To taste'}
+                  </span>
                 </div>
               ))
             ) : (
               <p className="recipe-no-instructions">
-                No preparation instructions are available for this recipe.
+                No ingredients are available for this recipe.
               </p>
             )}
           </div>
