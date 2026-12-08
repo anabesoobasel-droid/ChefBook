@@ -8,8 +8,11 @@ import {
   ArrowLeft,
   LoaderCircle,
   AlertCircle,
+  Clock,
 } from 'lucide-react'
 import { getRecipeDetails } from '../services/recipeAPI'
+import CookingSteps from '../components/CookingSteps'
+import Timer from '../components/Timer'
 import './RecipeDetails.css'
 
 // Format and clean recipe preparation instructions
@@ -215,9 +218,25 @@ function RecipeDetails() {
                 {recipe.strCategory}
               </span>
             )}
+
+            <span>
+              <Clock size={17} />
+              {recipe.readyInMinutes
+                ? `${recipe.readyInMinutes} min`
+                : 'Prep time not listed'}
+            </span>
           </div>
         </div>
       </section>
+
+      {/* Cooking steps stay prominent instead of sharing a column with the
+          potentially long ingredients list. */}
+      <CookingSteps
+        steps={instructionSteps}
+        renderAside={({ step, index, total }) => (
+          <Timer stepNumber={index + 1} totalSteps={total} stepText={step} />
+        )}
+      />
 
       {/* Recipe Content */}
       <section className="recipe-details-content">
@@ -254,41 +273,6 @@ function RecipeDetails() {
           </div>
         </div>
 
-        {/* Preparation Instructions */}
-        <div className="recipe-instructions-section">
-          <div className="recipe-details-section-heading">
-            <span className="recipe-details-section-icon">
-              <ChefHat size={21} />
-            </span>
-
-            <div>
-              <h2>Preparation</h2>
-              <p>
-                {instructionSteps.length > 0
-                  ? `${instructionSteps.length} preparation steps`
-                  : 'Preparation instructions'}
-              </p>
-            </div>
-          </div>
-
-          <div className="recipe-instructions-content">
-            {instructionSteps.length > 0 ? (
-              instructionSteps.map((step, index) => (
-                <div className="recipe-instruction-step" key={index}>
-                  <span className="recipe-step-number">
-                    {index + 1}
-                  </span>
-
-                  <p>{step}</p>
-                </div>
-              ))
-            ) : (
-              <p className="recipe-no-instructions">
-                No preparation instructions are available for this recipe.
-              </p>
-            )}
-          </div>
-        </div>
       </section>
 
       {/* YouTube Video */}
