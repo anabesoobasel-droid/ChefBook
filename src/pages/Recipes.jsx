@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 
 import { searchRecipesByIngredient } from '../services/recipeAPI'
+import FavoriteButton from '../components/FavoriteButton'
 import './Recipes.css'
 
 const RECIPES_STORAGE_KEY = 'chefbook_recipes_state'
@@ -513,6 +514,8 @@ function Recipes() {
                     className="meal-card-image"
                   />
                 </Link>
+
+                <FavoriteButton recipe={recipe} className="meal-card-fav" />
 
                 <div className="meal-card-content">
                   <h3>{recipe.strMeal}</h3>

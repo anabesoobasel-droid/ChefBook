@@ -1,0 +1,440 @@
+
+/* =========================================
+   CHEFBOOK - FAVORITES PAGE
+========================================= */
+
+.favorites-page {
+  min-height: 100vh;
+  padding: 55px 7% 70px;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Header */
+
+.favorites-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  margin-bottom: 38px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.favorites-header-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.favorites-header-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FCECDF;
+  color: #E9A66B;
+}
+
+.favorites-header h1 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.favorites-header p {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 15px;
+}
+
+.favorites-count {
+  flex-shrink: 0;
+  margin-top: 8px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Grid */
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+/* Card */
+
+.favorite-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.favorite-card-image-wrap {
+  position: relative;
+}
+
+.favorite-card-image-link {
+  display: block;
+  height: 235px;
+  overflow: hidden;
+  background: var(--color-beige);
+}
+
+.favorite-card-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.favorite-card:hover .favorite-card-image {
+  transform: scale(1.04);
+}
+
+.favorite-card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.favorite-card-heart {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.favorite-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+
+.favorite-card-content h3 {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.favorite-card-content h3 a:hover {
+  color: var(--color-primary);
+}
+
+.favorite-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.favorite-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.favorite-card-difficulty svg {
+  color: #C08A4A;
+}
+
+.favorite-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.favorite-card-link {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.favorite-card-link:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.favorite-card-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.favorite-card-remove:hover {
+  border-color: #E2B69A;
+  background: #FDF3EC;
+  color: #B4613C;
+}
+
+/* Shared favorite control (cards, details page and this page) */
+
+.favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.15s ease;
+}
+
+.favorite-btn:active {
+  transform: scale(0.96);
+}
+
+.favorite-btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-primary-dark);
+  box-shadow: 0 2px 10px rgba(52, 78, 65, 0.14);
+}
+
+.favorite-btn--icon:hover {
+  background: #fff;
+}
+
+.favorite-btn--icon.is-active {
+  background: #FCECDF;
+  color: #E9A66B;
+}
+
+.favorite-btn--inline {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.favorite-btn--inline:hover {
+  border-color: var(--color-primary);
+}
+
+.favorite-btn--inline.is-active {
+  border-color: #E9A66B;
+  background: #FCECDF;
+  color: #B4613C;
+}
+
+/* Placement helpers so the shared control fits the existing pages */
+
+.meal-card {
+  position: relative;
+}
+
+.meal-card-fav {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+
+.recipe-details-favorite {
+  margin-top: 22px;
+}
+
+/* Empty state */
+
+.favorites-empty-state {
+  max-width: 560px;
+  margin: 40px auto 0;
+  padding: 54px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.favorites-empty-icon {
+  width: 74px;
+  height: 74px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FCECDF;
+  color: #E9A66B;
+}
+
+.favorites-empty-state h2 {
+  margin: 0 0 12px;
+  color: var(--color-text);
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+}
+
+.favorites-empty-state p {
+  max-width: 380px;
+  margin: 0 0 26px;
+  color: var(--color-text-light);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.favorites-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: var(--color-primary-dark);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.favorites-empty-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Dark mode */
+
+:root[data-theme='dark'] .favorites-header-icon,
+:root[data-theme='dark'] .favorites-empty-icon {
+  background: #3B3128;
+  color: #E9A66B;
+}
+
+:root[data-theme='dark'] .favorite-btn--icon {
+  background: rgba(38, 56, 45, 0.92);
+  color: #E8EFE5;
+}
+
+:root[data-theme='dark'] .favorite-btn--icon.is-active {
+  background: #3B3128;
+  color: #E9A66B;
+}
+
+:root[data-theme='dark'] .favorite-btn--inline {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] .favorite-btn--inline.is-active {
+  background: #3B3128;
+  border-color: #8A5B3C;
+  color: #F0C49B;
+}
+
+:root[data-theme='dark'] .favorite-card-link,
+:root[data-theme='dark'] .favorites-empty-btn {
+  background: #A9BD91;
+  color: #20271D;
+}
+
+:root[data-theme='dark'] .favorite-card-link:hover,
+:root[data-theme='dark'] .favorites-empty-btn:hover {
+  background: #C0D2A9;
+  color: #20271D;
+}
+
+:root[data-theme='dark'] .favorite-card-remove:hover {
+  border-color: #8A5B3C;
+  background: #3B3128;
+  color: #F0C49B;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .favorites-page {
+    padding: 35px 6% 55px;
+  }
+
+  .favorites-header {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .favorites-count {
+    margin-top: 0;
+  }
+
+  .favorites-header-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .favorite-card-image-link {
+    height: 210px;
+  }
+
+  .favorites-empty-state {
+    padding: 40px 24px;
+  }
+}

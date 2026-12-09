@@ -12,6 +12,7 @@ import {
 
 import { getRecipeDetails } from '../services/recipeAPI'
 import CookingSteps from '../components/CookingSteps'
+import FavoriteButton from '../components/FavoriteButton'
 import Timer from '../components/Timer'
 
 import './RecipeDetails.css'
@@ -221,6 +222,12 @@ function RecipeDetails() {
               </span>
             )}
           </div>
+
+          <FavoriteButton
+            recipe={recipe}
+            variant="inline"
+            className="recipe-details-favorite"
+          />
         </div>
       </section>
 

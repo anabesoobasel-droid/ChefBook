@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import { FavoritesProvider } from './Context/FavoritesContext'
 
 import Home from './pages/Home'
 import Recipes from './pages/Recipes'
@@ -15,21 +16,23 @@ import './styles/global.css'
 function App() {
   return (
     <BrowserRouter>
-      <div className="app-layout">
-        <Navbar />
+      <FavoritesProvider>
+        <div className="app-layout">
+          <Navbar />
 
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/recipes" element={<Recipes />} />
-            <Route path="/recipes/:id" element={<RecipeDetails />} />
-            <Route path="/explore" element={<ExploreRecipes />} />
-            <Route path="/favorites" element={<Favorites />} />
-          </Routes>
-        </main>
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/recipes" element={<Recipes />} />
+              <Route path="/recipes/:id" element={<RecipeDetails />} />
+              <Route path="/explore" element={<ExploreRecipes />} />
+              <Route path="/favorites" element={<Favorites />} />
+            </Routes>
+          </main>
 
-        <Footer />
-      </div>
+          <Footer />
+        </div>
+      </FavoritesProvider>
     </BrowserRouter>
   )
 }
