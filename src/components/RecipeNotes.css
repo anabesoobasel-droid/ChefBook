@@ -1,0 +1,344 @@
+
+/* =========================================
+   CHEFBOOK - RECIPE NOTES
+========================================= */
+
+.recipe-notes {
+  width: 100%;
+  margin: 35px 0;
+  padding: 28px;
+
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e8e8df);
+  border-radius: 18px;
+
+  color: var(--color-text);
+  text-align: start;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* HEADER */
+
+.recipe-notes-header {
+  margin-bottom: 22px;
+}
+
+.recipe-notes-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.recipe-notes-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  background: rgba(113, 139, 101, 0.13);
+  color: var(--color-primary-dark, #344e41);
+}
+
+.recipe-notes-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--color-primary, #718b65);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.recipe-notes-title h2 {
+  margin: 0 0 5px;
+
+  color: var(--color-heading, var(--color-text));
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.recipe-notes-title p {
+  margin: 0;
+
+  color: var(--color-text-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* RECIPE NAME */
+
+.recipe-notes-recipe-name {
+  margin-bottom: 13px;
+
+  color: var(--color-primary-dark, #344e41);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* TEXTAREA */
+
+.recipe-notes-textarea {
+  width: 100%;
+  min-height: 145px;
+  padding: 16px;
+
+  display: block;
+
+  background: var(--color-background, #faf8f2);
+  border: 1px solid var(--color-border, #e8e8df);
+  border-radius: 12px;
+
+  color: var(--color-text);
+  font-family: var(--font-body, inherit);
+  font-size: 13px;
+  line-height: 1.9;
+
+  resize: vertical;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.recipe-notes-textarea::placeholder {
+  color: var(--color-text-light);
+  opacity: 0.8;
+}
+
+.recipe-notes-textarea:focus {
+  border-color: var(--color-primary, #718b65);
+  box-shadow: 0 0 0 3px rgba(113, 139, 101, 0.11);
+}
+
+/* ACTIONS */
+
+.recipe-notes-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-top: 16px;
+}
+
+.recipe-notes-actions button {
+  min-height: 42px;
+  padding: 10px 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.recipe-notes-actions button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+/* SAVE BUTTON */
+
+.recipe-notes-save {
+  background: var(--color-primary-dark, #344e41);
+  color: #ffffff;
+}
+
+.recipe-notes-save:not(:disabled):hover {
+  background: var(--color-primary, #718b65);
+}
+
+.recipe-notes-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* DELETE BUTTON */
+
+.recipe-notes-delete {
+  background: transparent;
+  border-color: rgba(190, 90, 90, 0.25) !important;
+  color: #bd6262;
+}
+
+.recipe-notes-delete:hover {
+  background: rgba(190, 90, 90, 0.08);
+  border-color: rgba(190, 90, 90, 0.45) !important;
+}
+
+/* FEEDBACK */
+
+.recipe-notes-feedback {
+  margin: 14px 0 0;
+  padding: 10px 13px;
+
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.recipe-notes-feedback.saved,
+.recipe-notes-feedback.deleted {
+  background: rgba(113, 139, 101, 0.11);
+  color: var(--color-primary-dark, #344e41);
+}
+
+.recipe-notes-feedback.error,
+.recipe-notes-feedback.empty {
+  background: rgba(190, 90, 90, 0.09);
+  color: #bd6262;
+}
+
+/* STORAGE HINT */
+
+.recipe-notes-storage-hint {
+  display: block;
+  margin-top: 17px;
+
+  color: var(--color-text-light);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* RTL */
+
+.recipe-notes[dir='rtl'] {
+  text-align: right;
+}
+
+.recipe-notes[dir='rtl'] .recipe-notes-title {
+  flex-direction: row;
+}
+
+.recipe-notes[dir='rtl'] .recipe-notes-eyebrow {
+  letter-spacing: 0;
+}
+
+/* DARK MODE */
+
+:root[data-theme='dark'] .recipe-notes {
+  background: #242b23;
+  border-color: rgba(169, 189, 145, 0.15);
+}
+
+:root[data-theme='dark'] .recipe-notes-icon {
+  background: rgba(169, 189, 145, 0.13);
+  color: #a9bd91;
+}
+
+:root[data-theme='dark'] .recipe-notes-eyebrow {
+  color: #a9bd91;
+}
+
+:root[data-theme='dark'] .recipe-notes-title h2 {
+  color: #e8eddf;
+}
+
+:root[data-theme='dark'] .recipe-notes-textarea {
+  background: #1c221b;
+  border-color: rgba(169, 189, 145, 0.15);
+  color: #e8eddf;
+}
+
+:root[data-theme='dark'] .recipe-notes-textarea::placeholder {
+  color: #9da895;
+}
+
+:root[data-theme='dark'] .recipe-notes-textarea:focus {
+  border-color: #a9bd91;
+  box-shadow: 0 0 0 3px rgba(169, 189, 145, 0.1);
+}
+
+:root[data-theme='dark'] .recipe-notes-save {
+  background: #a9bd91;
+  color: #20271e;
+}
+
+:root[data-theme='dark'] .recipe-notes-save:not(:disabled):hover {
+  background: #c0d2a9;
+}
+
+:root[data-theme='dark'] .recipe-notes-delete {
+  color: #e58d8d;
+  border-color: rgba(229, 141, 141, 0.25) !important;
+}
+
+:root[data-theme='dark'] .recipe-notes-feedback.saved,
+:root[data-theme='dark'] .recipe-notes-feedback.deleted {
+  background: rgba(169, 189, 145, 0.11);
+  color: #c6d8b3;
+}
+
+:root[data-theme='dark'] .recipe-notes-feedback.error,
+:root[data-theme='dark'] .recipe-notes-feedback.empty {
+  background: rgba(229, 141, 141, 0.1);
+  color: #f0a0a0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .recipe-notes {
+    margin: 25px 0;
+    padding: 19px;
+    border-radius: 15px;
+  }
+
+  .recipe-notes-title {
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .recipe-notes-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 12px;
+  }
+
+  .recipe-notes-title h2 {
+    font-size: 18px;
+  }
+
+  .recipe-notes-title p {
+    font-size: 12px;
+  }
+
+  .recipe-notes-textarea {
+    min-height: 125px;
+    padding: 13px;
+  }
+
+  .recipe-notes-actions {
+    gap: 8px;
+  }
+
+  .recipe-notes-actions button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}

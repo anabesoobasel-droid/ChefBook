@@ -1,4 +1,3 @@
-
 /* =========================================
    CHEFBOOK - RECIPE CARD
 ========================================= */
@@ -16,6 +15,10 @@
 .recipe-card:hover {
   transform: translateY(-5px);
 }
+
+/* =========================================
+   IMAGE
+========================================= */
 
 .recipe-card-image {
   position: relative;
@@ -45,7 +48,12 @@
   justify-content: center;
   color: var(--color-text-light);
   font-size: 14px;
+  text-align: center;
 }
+
+/* =========================================
+   MATCH BADGE
+========================================= */
 
 .recipe-match-badge {
   position: absolute;
@@ -62,6 +70,10 @@
   font-weight: 600;
 }
 
+/* =========================================
+   CARD CONTENT
+========================================= */
+
 .recipe-card-content {
   padding: 20px;
 }
@@ -73,8 +85,13 @@
   font-family: 'Playfair Display', serif;
   font-size: 19px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
+
+/* =========================================
+   META INFORMATION
+========================================= */
 
 .recipe-card-meta {
   display: flex;
@@ -89,15 +106,22 @@
   gap: 8px;
   color: var(--color-text-light);
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .recipe-card-meta span:first-child svg {
+  flex-shrink: 0;
   color: var(--color-primary);
 }
 
 .recipe-card-meta span:last-child svg {
+  flex-shrink: 0;
   color: #c69b58;
 }
+
+/* =========================================
+   VIEW RECIPE BUTTON
+========================================= */
 
 .recipe-card-link {
   width: 100%;
@@ -120,7 +144,50 @@
   color: #fff;
 }
 
-/* Dark Mode */
+.recipe-card-link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* =========================================
+   RIGHT TO LEFT — ARABIC
+========================================= */
+
+.recipe-card[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+.recipe-card[dir='rtl'] .recipe-card-title {
+  direction: rtl;
+  text-align: right;
+  font-family: inherit;
+  line-height: 1.7;
+}
+
+.recipe-card[dir='rtl'] .recipe-match-badge {
+  right: 13px;
+  left: auto;
+  direction: rtl;
+}
+
+.recipe-card[dir='rtl'] .recipe-card-meta {
+  direction: rtl;
+  text-align: right;
+}
+
+.recipe-card[dir='rtl'] .recipe-card-meta span {
+  direction: rtl;
+  text-align: right;
+}
+
+.recipe-card[dir='rtl'] .recipe-card-link {
+  direction: rtl;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
 
 :root[data-theme='dark'] .recipe-match-badge {
   color: var(--color-text);
@@ -130,7 +197,9 @@
   color: #d6b16f;
 }
 
-/* Responsive */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 576px) {
   .recipe-card-image {
@@ -142,6 +211,10 @@
   }
 
   .recipe-card-title {
+    font-size: 17px;
+  }
+
+  .recipe-card[dir='rtl'] .recipe-card-title {
     font-size: 17px;
   }
 }

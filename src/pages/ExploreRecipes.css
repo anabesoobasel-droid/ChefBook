@@ -947,3 +947,239 @@
     top: 0;
   }
 }
+.explore-results-section {
+  scroll-margin-top: 90px;
+}
+/* Light Mode - Explore Buttons */
+:root:not([data-theme='dark']) .explore-refresh-btn {
+  background: #344E41;
+  color: #FFFFFF;
+  border-color: #344E41;
+}
+
+:root:not([data-theme='dark']) .explore-refresh-btn:hover:not(:disabled) {
+  background: #718B65;
+  border-color: #718B65;
+}
+
+:root:not([data-theme='dark']) .explore-reset-btn {
+  background: #EDE7D9;
+  color: #344E41;
+  border-color: #EDE7D9;
+}
+
+:root:not([data-theme='dark']) .explore-reset-btn:hover:not(:disabled) {
+  background: #DDE5D5;
+  color: #344E41;
+  border-color: #718B65;
+}
+/* =========================================
+   CHEFBOOK - SLOW & SMOOTH LOADING
+========================================= */
+
+.explore-button-spinner,
+.explore-spinner {
+  animation: chefbook-smooth-spin 2.6s linear infinite !important;
+  transform-origin: center;
+}
+
+@keyframes chefbook-smooth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* =========================================
+   CHEFBOOK - EXPLORE RTL / ARABIC SUPPORT
+========================================= */
+
+/* Main Direction */
+
+.explore-page[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Hero */
+
+.explore-page[dir="rtl"] .explore-hero {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-hero-content {
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-hero h1,
+.explore-page[dir="rtl"] .explore-hero-content > p {
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-hero-decoration {
+  margin-right: 0;
+  margin-left: 25px;
+}
+
+/* Remove English-style letter spacing from Arabic */
+
+.explore-page[dir="rtl"] .explore-eyebrow,
+.explore-page[dir="rtl"] .explore-section-label {
+  letter-spacing: 0;
+}
+
+/* Search Form */
+
+.explore-page[dir="rtl"] .explore-search-form {
+  direction: rtl;
+  padding: 9px 18px 9px 10px;
+}
+
+.explore-page[dir="rtl"] .explore-search-form input,
+.explore-page[dir="rtl"] .explore-search-form .ingredient-input {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-search-form input::placeholder,
+.explore-page[dir="rtl"] .explore-search-form .ingredient-input::placeholder {
+  text-align: right;
+}
+
+/* Search and Random Buttons */
+
+.explore-page[dir="rtl"] .explore-search-form .explore-search-btn,
+.explore-page[dir="rtl"] .explore-search-form .ingredient-search-btn,
+.explore-page[dir="rtl"] .explore-random-btn {
+  direction: rtl;
+}
+
+/* Sections */
+
+.explore-page[dir="rtl"] .explore-section-heading,
+.explore-page[dir="rtl"] .explore-results-heading {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-section-heading h2,
+.explore-page[dir="rtl"] .explore-results-heading h2,
+.explore-page[dir="rtl"] .explore-section-heading p {
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-results-heading .explore-results-actions {
+  direction: rtl;
+}
+
+/* Categories */
+
+.explore-page[dir="rtl"] .explore-category-grid {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-category-card {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-category-card span {
+  text-align: right;
+}
+
+/* Cuisines */
+
+.explore-page[dir="rtl"] .explore-area-list {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-area-chip {
+  direction: rtl;
+}
+
+/* Recipe Results */
+
+.explore-page[dir="rtl"] .explore-results-count {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-recipe-grid {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-recipe-info {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-recipe-info h3 {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-view-recipe {
+  direction: rtl;
+}
+
+/* Loading, Empty and Error */
+
+.explore-page[dir="rtl"] .explore-error {
+  direction: rtl;
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-error span {
+  text-align: right;
+}
+
+.explore-page[dir="rtl"] .explore-empty,
+.explore-page[dir="rtl"] .explore-loading {
+  direction: rtl;
+  text-align: center;
+}
+
+/* Refresh and Reset Actions */
+
+.explore-page[dir="rtl"] .explore-results-actions {
+  direction: rtl;
+}
+
+.explore-page[dir="rtl"] .explore-refresh-btn,
+.explore-page[dir="rtl"] .explore-reset-btn,
+.explore-page[dir="rtl"] .explore-clear-btn {
+  direction: rtl;
+}
+
+/* Responsive RTL */
+
+@media (max-width: 1000px) {
+  .explore-page[dir="rtl"] .explore-hero-decoration {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .explore-page[dir="rtl"] .explore-hero-content {
+    text-align: right;
+  }
+
+  .explore-page[dir="rtl"] .explore-search-form {
+    padding: 9px 12px 9px 10px;
+  }
+
+  .explore-page[dir="rtl"] .explore-results-heading {
+    align-items: flex-start;
+  }
+
+  .explore-page[dir="rtl"] .explore-results-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-page[dir="rtl"] .explore-results-heading {
+    align-items: stretch;
+  }
+
+  .explore-page[dir="rtl"] .explore-results-actions {
+    justify-content: stretch;
+  }
+}

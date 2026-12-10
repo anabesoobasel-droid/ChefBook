@@ -1,4 +1,3 @@
-
 .navbar {
   width: 100%;
   background-color: var(--color-background);
@@ -30,6 +29,7 @@
   font-family: var(--font-heading);
   font-size: 27px;
   font-weight: 700;
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
@@ -55,19 +55,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .navbar-links a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 11px 19px;
+  gap: 7px;
+  padding: 11px 15px;
   border-radius: 12px;
   color: var(--color-text-light);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
   transition: all 0.25s ease;
 }
 
@@ -83,12 +85,27 @@
   font-weight: 600;
 }
 
+.navbar-links a svg {
+  flex-shrink: 0;
+}
+
+/* NAVBAR ACTIONS */
+
+.navbar-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+}
+
 /* THEME BUTTON */
 
-.theme-toggle {
-  justify-self: end;
+.theme-toggle,
+.language-toggle {
   width: 46px;
   height: 46px;
+  flex-shrink: 0;
   border: 1px solid var(--color-border);
   border-radius: 14px;
   display: flex;
@@ -100,16 +117,27 @@
   transition: all 0.25s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.language-toggle:hover {
   background-color: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
   transform: translateY(-2px);
 }
 
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.language-toggle:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* LANGUAGE BUTTON */
+
+.language-toggle {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
 }
 
 /* DARK MODE */
@@ -138,19 +166,36 @@
   background-color: #344334;
 }
 
-:root[data-theme='dark'] .theme-toggle {
+:root[data-theme='dark'] .theme-toggle,
+:root[data-theme='dark'] .language-toggle {
   background-color: #30382D;
   color: #F2D58A;
   border-color: #4B5945;
 }
 
-:root[data-theme='dark'] .theme-toggle:hover {
+:root[data-theme='dark'] .theme-toggle:hover,
+:root[data-theme='dark'] .language-toggle:hover {
   background-color: #A9BD91;
   color: #20271D;
   border-color: #A9BD91;
 }
 
 /* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .navbar-links {
+    gap: 5px;
+  }
+
+  .navbar-links a {
+    padding: 10px 9px;
+    font-size: 13px;
+  }
+}
 
 @media (max-width: 700px) {
   .navbar-container {
@@ -164,20 +209,105 @@
   }
 
   .navbar-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-column: 1 / -1;
     grid-row: 2;
     width: 100%;
-    gap: 5px;
+    gap: 6px;
   }
 
   .navbar-links a {
-    flex: 1;
-    padding: 10px 8px;
+    min-width: 0;
+    padding: 10px 5px;
     font-size: 12px;
+    gap: 5px;
   }
 
-  .theme-toggle {
+  .navbar-links a svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .navbar-actions {
     grid-column: 2;
     grid-row: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-links a {
+    padding: 9px 3px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .navbar-links a svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .theme-toggle,
+  .language-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+/* =========================================
+   CHEFBOOK - NAVBAR RTL / ARABIC
+========================================= */
+
+.navbar[dir="rtl"] .navbar-container {
+  direction: rtl;
+}
+
+/* LOGO */
+
+.navbar[dir="rtl"] .navbar-logo {
+  direction: rtl;
+  justify-self: start;
+}
+
+/* NAVIGATION */
+
+.navbar[dir="rtl"] .navbar-links {
+  direction: rtl;
+}
+
+.navbar[dir="rtl"] .navbar-links a {
+  direction: rtl;
+}
+
+/* ACTIONS */
+
+.navbar[dir="rtl"] .navbar-actions {
+  direction: ltr;
+}
+
+/* RESPONSIVE RTL */
+
+@media (max-width: 1050px) {
+  .navbar[dir="rtl"] .navbar-links {
+    direction: rtl;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar[dir="rtl"] .navbar-container {
+    direction: rtl;
+  }
+
+  .navbar[dir="rtl"] .navbar-logo {
+    justify-self: start;
+  }
+
+  .navbar[dir="rtl"] .navbar-actions {
+    justify-self: end;
+    direction: ltr;
+  }
+
+  .navbar[dir="rtl"] .navbar-links {
+    direction: rtl;
+    grid-column: 1 / -1;
   }
 }

@@ -290,3 +290,110 @@
     transition: none;
   }
 }
+
+/* =========================================
+   CHEFBOOK - COOKING STEPS RTL / ARABIC
+========================================= */
+
+.cooking-steps[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Heading */
+
+.cooking-steps[dir='rtl'] .cooking-steps-heading {
+  direction: rtl;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-heading > div {
+  text-align: right;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-heading h2,
+.cooking-steps[dir='rtl'] .cooking-steps-heading p {
+  text-align: right;
+}
+
+/* Progress */
+
+.cooking-steps[dir='rtl'] .cooking-steps-progress {
+  direction: rtl;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-progress-track {
+  direction: rtl;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-progress-fill {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-progress-label {
+  direction: rtl;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Timer */
+
+.cooking-steps[dir='rtl'] .timer {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Navigation */
+
+.cooking-steps[dir='rtl'] .cooking-steps-controls {
+  direction: rtl;
+}
+
+.cooking-steps[dir='rtl'] .cooking-steps-btn {
+  direction: rtl;
+}
+
+/* Steps list */
+
+.cooking-steps[dir='rtl'] .cooking-steps-list {
+  direction: rtl;
+  padding-right: 0;
+  padding-left: 6px;
+}
+
+.cooking-steps[dir='rtl'] .cooking-step {
+  direction: rtl;
+  text-align: right;
+}
+
+.cooking-steps[dir='rtl'] .cooking-step-text {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+/* Empty state */
+
+.cooking-steps[dir='rtl'] .cooking-steps-empty {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Responsive RTL */
+
+@media (max-width: 900px) {
+  .cooking-steps[dir='rtl'] .cooking-steps-list {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .cooking-steps[dir='rtl'] .cooking-steps-controls {
+    flex-direction: row;
+  }
+
+  .cooking-steps[dir='rtl'] .cooking-steps-btn {
+    direction: rtl;
+  }
+}

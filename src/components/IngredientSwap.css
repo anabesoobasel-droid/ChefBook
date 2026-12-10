@@ -1,0 +1,620 @@
+
+/* =========================================
+   CHEFBOOK - SMART INGREDIENT SWAP
+========================================= */
+
+.ingredient-swap {
+  width: 100%;
+  margin-top: 10px;
+  text-align: start;
+}
+
+/* =========================================
+   TRIGGER BUTTON
+========================================= */
+
+.ingredient-swap-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  background: rgba(113, 139, 101, 0.09);
+  border: 1px solid rgba(113, 139, 101, 0.2);
+  border-radius: 9px;
+
+  color: var(--color-primary-dark, #344E41);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ingredient-swap-trigger:hover,
+.ingredient-swap-trigger.is-open {
+  background: rgba(113, 139, 101, 0.16);
+  border-color: rgba(113, 139, 101, 0.4);
+}
+
+.ingredient-swap-trigger:hover {
+  transform: translateY(-1px);
+}
+
+.ingredient-swap-chevron {
+  transition: transform 0.2s ease;
+}
+
+.ingredient-swap-trigger.is-open .ingredient-swap-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   MAIN PANEL
+========================================= */
+
+.ingredient-swap-panel {
+  width: 100%;
+  margin-top: 12px;
+  padding: 17px;
+
+  background: var(--color-background, #FAF8F2);
+  border: 1px solid var(--color-border, #E8E8DF);
+  border-radius: 13px;
+
+  animation: ingredientSwapAppear 0.2s ease;
+}
+
+@keyframes ingredientSwapAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   PANEL HEADER
+========================================= */
+
+.ingredient-swap-heading {
+  margin-bottom: 14px;
+}
+
+.ingredient-swap-heading h3 {
+  margin: 0 0 4px;
+
+  color: var(--color-heading, var(--color-text));
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ingredient-swap-heading p {
+  margin: 0;
+
+  color: var(--color-text-light);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ALTERNATIVE OPTIONS
+========================================= */
+
+.ingredient-swap-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ingredient-swap-option {
+  min-width: 0;
+  padding: 14px;
+
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E8E8DF);
+  border-radius: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ingredient-swap-option.is-selected {
+  border-color: var(--color-primary, #718B65);
+  background: rgba(113, 139, 101, 0.045);
+  box-shadow: 0 0 0 2px rgba(113, 139, 101, 0.07);
+}
+
+/* =========================================
+   OPTION HEADER
+========================================= */
+
+.ingredient-swap-option-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ingredient-swap-option-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.ingredient-swap-option-name h4 {
+  margin: 0;
+
+  color: var(--color-heading, var(--color-text));
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.ingredient-swap-selected-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  padding: 4px 7px;
+
+  border-radius: 6px;
+  background: rgba(113, 139, 101, 0.12);
+  color: var(--color-primary-dark, #344E41);
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   CONFIDENCE STATUS
+========================================= */
+
+.ingredient-swap-confidence {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 8px;
+  border-radius: 6px;
+
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ingredient-swap-confidence.high {
+  background: rgba(113, 139, 101, 0.12);
+  color: #58744D;
+}
+
+.ingredient-swap-confidence.conditional {
+  background: rgba(214, 163, 67, 0.13);
+  color: #A47A2F;
+}
+
+/* =========================================
+   SUGGESTED AMOUNT
+========================================= */
+
+.ingredient-swap-amount {
+  margin-top: 13px;
+  padding: 11px 12px;
+
+  background: var(--color-background, #FAF8F2);
+  border-radius: 8px;
+}
+
+.ingredient-swap-amount strong {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--color-primary-dark, #344E41);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ingredient-swap-amount p {
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   NOTE AND WARNINGS
+========================================= */
+
+.ingredient-swap-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-top: 11px;
+}
+
+.ingredient-swap-note svg {
+  min-width: 15px;
+  margin-top: 2px;
+  color: var(--color-primary);
+}
+
+.ingredient-swap-note p {
+  margin: 0;
+
+  color: var(--color-text-light);
+  font-size: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SUITABLE USES
+========================================= */
+
+.ingredient-swap-uses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 12px;
+}
+
+.ingredient-swap-uses span {
+  padding: 4px 8px;
+
+  background: rgba(113, 139, 101, 0.08);
+  border: 1px solid rgba(113, 139, 101, 0.12);
+  border-radius: 20px;
+
+  color: var(--color-primary-dark, #344E41);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+/* =========================================
+   PANTRY AVAILABILITY
+========================================= */
+
+.ingredient-swap-availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin-top: 12px;
+  padding: 9px 10px;
+
+  border-radius: 8px;
+
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.ingredient-swap-availability svg {
+  min-width: 16px;
+  margin-top: 1px;
+}
+
+.ingredient-swap-availability.available {
+  background: rgba(113, 139, 101, 0.11);
+  color: #58744D;
+}
+
+.ingredient-swap-availability.partial {
+  background: rgba(214, 163, 67, 0.11);
+  color: #A47A2F;
+}
+
+.ingredient-swap-availability.missing {
+  background: rgba(190, 90, 90, 0.08);
+  color: #B46161;
+}
+
+.ingredient-swap-availability.not-checked {
+  background: rgba(120, 130, 140, 0.09);
+  color: var(--color-text-light);
+}
+
+/* =========================================
+   SELECT BUTTON
+========================================= */
+
+.ingredient-swap-select {
+  width: 100%;
+  min-height: 37px;
+  margin-top: 12px;
+  padding: 9px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  background: var(--color-primary-dark, #344E41);
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ingredient-swap-select:hover {
+  background: var(--color-primary, #718B65);
+  transform: translateY(-1px);
+}
+
+.ingredient-swap-select.is-selected {
+  background: rgba(113, 139, 101, 0.12);
+  border-color: rgba(113, 139, 101, 0.25);
+  color: var(--color-primary-dark, #344E41);
+}
+
+.ingredient-swap-select.is-selected:hover {
+  background: rgba(113, 139, 101, 0.19);
+}
+
+/* =========================================
+   CONFIRMATION
+========================================= */
+
+.ingredient-swap-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin-top: 14px;
+  padding: 11px 12px;
+
+  background: rgba(113, 139, 101, 0.11);
+  border-radius: 8px;
+
+  color: var(--color-primary-dark, #344E41);
+}
+
+.ingredient-swap-confirmation svg {
+  min-width: 17px;
+  margin-top: 1px;
+}
+
+.ingredient-swap-confirmation p {
+  margin: 0;
+
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.ingredient-swap-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 13px;
+
+  background: rgba(214, 163, 67, 0.08);
+  border: 1px solid rgba(214, 163, 67, 0.17);
+  border-radius: 9px;
+
+  color: var(--color-text-light);
+}
+
+.ingredient-swap-empty svg {
+  min-width: 20px;
+  margin-top: 2px;
+  color: #C2933E;
+}
+
+.ingredient-swap-empty p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   RTL
+========================================= */
+
+.ingredient-swap[dir='rtl'] {
+  text-align: right;
+}
+
+.ingredient-swap[dir='rtl'] .ingredient-swap-option-header {
+  flex-direction: row;
+}
+
+.ingredient-swap[dir='rtl'] .ingredient-swap-note,
+.ingredient-swap[dir='rtl'] .ingredient-swap-availability,
+.ingredient-swap[dir='rtl'] .ingredient-swap-confirmation,
+.ingredient-swap[dir='rtl'] .ingredient-swap-empty {
+  text-align: right;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+:root[data-theme='dark'] .ingredient-swap-trigger {
+  background: rgba(169, 189, 145, 0.09);
+  border-color: rgba(169, 189, 145, 0.19);
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .ingredient-swap-trigger:hover,
+:root[data-theme='dark'] .ingredient-swap-trigger.is-open {
+  background: rgba(169, 189, 145, 0.16);
+  border-color: rgba(169, 189, 145, 0.35);
+}
+
+:root[data-theme='dark'] .ingredient-swap-panel {
+  background: #1C221B;
+  border-color: rgba(169, 189, 145, 0.14);
+}
+
+:root[data-theme='dark'] .ingredient-swap-heading h3,
+:root[data-theme='dark'] .ingredient-swap-option-name h4 {
+  color: #E8EDDF;
+}
+
+:root[data-theme='dark'] .ingredient-swap-option {
+  background: #242B23;
+  border-color: rgba(169, 189, 145, 0.13);
+}
+
+:root[data-theme='dark'] .ingredient-swap-option.is-selected {
+  background: rgba(169, 189, 145, 0.055);
+  border-color: #A9BD91;
+}
+
+:root[data-theme='dark'] .ingredient-swap-selected-label {
+  background: rgba(169, 189, 145, 0.14);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-confidence.high {
+  background: rgba(169, 189, 145, 0.13);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-confidence.conditional {
+  background: rgba(214, 163, 67, 0.13);
+  color: #E5BD73;
+}
+
+:root[data-theme='dark'] .ingredient-swap-amount {
+  background: #1C221B;
+}
+
+:root[data-theme='dark'] .ingredient-swap-amount strong {
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .ingredient-swap-amount p {
+  color: #D8DFD2;
+}
+
+:root[data-theme='dark'] .ingredient-swap-note p,
+:root[data-theme='dark'] .ingredient-swap-heading p {
+  color: #AEB9A7;
+}
+
+:root[data-theme='dark'] .ingredient-swap-uses span {
+  background: rgba(169, 189, 145, 0.08);
+  border-color: rgba(169, 189, 145, 0.13);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-availability.available {
+  background: rgba(169, 189, 145, 0.11);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-availability.partial {
+  background: rgba(214, 163, 67, 0.11);
+  color: #E5BD73;
+}
+
+:root[data-theme='dark'] .ingredient-swap-availability.missing {
+  background: rgba(229, 141, 141, 0.09);
+  color: #EAA0A0;
+}
+
+:root[data-theme='dark'] .ingredient-swap-availability.not-checked {
+  background: rgba(160, 170, 160, 0.09);
+  color: #B9C2B2;
+}
+
+:root[data-theme='dark'] .ingredient-swap-select {
+  background: #A9BD91;
+  color: #20271E;
+}
+
+:root[data-theme='dark'] .ingredient-swap-select:hover {
+  background: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-select.is-selected {
+  background: rgba(169, 189, 145, 0.14);
+  border-color: rgba(169, 189, 145, 0.26);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-select.is-selected:hover {
+  background: rgba(169, 189, 145, 0.22);
+}
+
+:root[data-theme='dark'] .ingredient-swap-confirmation {
+  background: rgba(169, 189, 145, 0.11);
+  color: #C0D2A9;
+}
+
+:root[data-theme='dark'] .ingredient-swap-empty {
+  background: rgba(214, 163, 67, 0.08);
+  border-color: rgba(214, 163, 67, 0.17);
+  color: #C2C9BC;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .ingredient-swap-trigger {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .ingredient-swap-panel {
+    padding: 12px;
+  }
+
+  .ingredient-swap-option {
+    padding: 11px;
+  }
+
+  .ingredient-swap-option-header {
+    gap: 8px;
+  }
+
+  .ingredient-swap-confidence {
+    font-size: 8px;
+  }
+
+  .ingredient-swap-amount {
+    padding: 10px;
+  }
+
+  .ingredient-swap-amount p,
+  .ingredient-swap-note p {
+    font-size: 10px;
+  }
+}

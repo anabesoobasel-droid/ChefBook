@@ -1,0 +1,158 @@
+
+/* =========================================
+   CHEFBOOK - TIP OF THE DAY
+========================================= */
+
+.tip-of-the-day {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto 32px;
+  padding: 24px 28px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  background: linear-gradient(
+    120deg,
+    #EDE7D9 0%,
+    #F7F3E9 100%
+  );
+
+  border: 1px solid rgba(113, 139, 101, 0.18);
+  border-radius: 18px;
+
+  color: var(--color-text);
+  text-align: start;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.tip-of-the-day:hover {
+  transform: translateY(-2px);
+}
+
+/* ICON */
+
+.tip-icon-wrapper {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: rgba(113, 139, 101, 0.15);
+  color: var(--color-primary-dark);
+}
+
+/* CONTENT */
+
+.tip-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tip-eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.tip-content h3 {
+  margin: 0 0 6px;
+
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tip-content p {
+  margin: 0;
+
+  color: var(--color-text-light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* RTL */
+
+.tip-of-the-day[dir='rtl'] {
+  text-align: right;
+}
+
+.tip-of-the-day[dir='rtl'] .tip-eyebrow {
+  letter-spacing: 0;
+}
+
+/* DARK MODE */
+
+:root[data-theme='dark'] .tip-of-the-day {
+  background: linear-gradient(
+    120deg,
+    #283126 0%,
+    #222920 100%
+  );
+
+  border-color: rgba(169, 189, 145, 0.16);
+}
+
+:root[data-theme='dark'] .tip-icon-wrapper {
+  background: rgba(169, 189, 145, 0.13);
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .tip-eyebrow {
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .tip-content h3 {
+  color: #E8EDDF;
+}
+
+:root[data-theme='dark'] .tip-content p {
+  color: #B9C2B2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .tip-of-the-day {
+    padding: 19px;
+    gap: 14px;
+    border-radius: 15px;
+    align-items: flex-start;
+  }
+
+  .tip-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 13px;
+  }
+
+  .tip-icon-wrapper svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .tip-content h3 {
+    font-size: 16px;
+  }
+
+  .tip-content p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}

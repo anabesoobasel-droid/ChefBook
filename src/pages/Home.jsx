@@ -1,8 +1,8 @@
 
 import { Link, useNavigate } from 'react-router-dom'
+
 import {
   ArrowRight,
-  ArrowUpRight,
   Clock3,
   Heart,
   Leaf,
@@ -10,32 +10,41 @@ import {
   Sparkles,
   ChefHat,
 } from 'lucide-react'
-import IngredientInput from '../components/IngredientInput'
-import './Home.css'
 
-const steps = [
-  {
-    number: '01',
-    icon: <Search size={23} />,
-    title: 'Add your ingredients',
-    description: 'Tell us what you already have in your kitchen.',
-  },
-  {
-    number: '02',
-    icon: <Sparkles size={23} />,
-    title: 'Discover your recipes',
-    description: 'Find delicious ideas that match your ingredients.',
-  },
-  {
-    number: '03',
-    icon: <ChefHat size={23} />,
-    title: 'Cook something amazing',
-    description: 'Follow the instructions and enjoy your creation.',
-  },
-]
+import IngredientInput from '../components/IngredientInput'
+import TipOfTheDay from '../components/TipOfTheDay'
+import { useLanguage } from '../Context/LanguageContext'
+
+import './Home.css'
 
 function Home() {
   const navigate = useNavigate()
+
+  const { t, isArabic } = useLanguage()
+
+  const steps = [
+    {
+      number: '01',
+      icon: <Search size={23} />,
+      title: 'Add your ingredients',
+      description:
+        'Tell us what you already have in your kitchen.',
+    },
+    {
+      number: '02',
+      icon: <Sparkles size={23} />,
+      title: 'Discover your recipes',
+      description:
+        'Find delicious ideas that match your ingredients.',
+    },
+    {
+      number: '03',
+      icon: <ChefHat size={23} />,
+      title: 'Cook something amazing',
+      description:
+        'Follow the instructions and enjoy your creation.',
+    },
+  ]
 
   function handleIngredientSearch(ingredients) {
     navigate('/recipes', {
@@ -43,153 +52,260 @@ function Home() {
     })
   }
 
+  const arrowStyle = {
+    transform: isArabic ? 'rotate(180deg)' : 'none',
+  }
+
   return (
     <div className="home-page">
+
       {/* HERO */}
+
       <section className="home-hero">
         <div className="hero-content">
+
           <span className="hero-eyebrow">
             <Sparkles size={15} />
-            YOUR KITCHEN, YOUR INSPIRATION
+            {t('YOUR KITCHEN, YOUR INSPIRATION')}
           </span>
 
           <h1>
-            Good food starts
+            {t('Good food starts')}
             <br />
-            with <span>what you have.</span>
+            <span>{t('with what you have.')}</span>
           </h1>
 
           <p className="hero-description">
-            Turn the ingredients in your kitchen into something
-            extraordinary. Discover recipes, explore new flavors,
-            and make every meal memorable.
+            {t(
+              'Turn the ingredients in your kitchen into something extraordinary. Discover recipes, explore new flavors, and make every meal memorable.'
+            )}
           </p>
 
           <div className="hero-actions">
-            <a href="#ingredient-search" className="hero-primary-btn">
-              Find your recipe
-              <ArrowRight size={18} />
+
+            <a
+              href="#ingredient-search"
+              className="hero-primary-btn"
+            >
+              {t('Find your recipe')}
+
+              <ArrowRight
+                size={18}
+                style={arrowStyle}
+              />
             </a>
 
-            <Link to="/favorites" className="hero-secondary-btn">
+            <Link
+              to="/favorites"
+              className="hero-secondary-btn"
+            >
               <Heart size={17} />
-              Your favorites
+              {t('Your favorites')}
             </Link>
+
           </div>
 
           <div className="hero-note">
             <span className="hero-note-line" />
-            A little inspiration. A lot of flavor.
+            {t('A little inspiration. A lot of flavor.')}
           </div>
+
         </div>
 
         <div className="hero-visual">
+
           <div className="hero-image-frame">
+
             <img
               src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=90"
-              alt="Fresh homemade pasta with tomatoes and basil"
+              alt={t(
+                'Fresh homemade pasta with tomatoes and basil'
+              )}
             />
 
             <div className="hero-image-label">
+
               <span className="image-label-icon">
                 <Leaf size={17} />
               </span>
+
               <div>
-                <strong>Made with inspiration</strong>
-                <span>Fresh ideas, every day</span>
+                <strong>
+                  {t('Made with inspiration')}
+                </strong>
+
+                <span>
+                  {t('Fresh ideas, every day')}
+                </span>
               </div>
+
             </div>
+
           </div>
 
           <div className="hero-floating-card">
+
             <div className="floating-icon">
               <Clock3 size={19} />
             </div>
+
             <div>
-              <strong>Less searching</strong>
-              <span>More cooking</span>
+              <strong>{t('Less searching')}</strong>
+              <span>{t('More cooking')}</span>
             </div>
+
           </div>
 
           <span className="hero-decoration hero-decoration-one" />
           <span className="hero-decoration hero-decoration-two" />
+
         </div>
       </section>
 
+      {/* TIP OF THE DAY */}
+
+      <TipOfTheDay />
+
       {/* INGREDIENT SEARCH */}
-      <section className="ingredient-section" id="ingredient-search">
+
+      <section
+        className="ingredient-section"
+        id="ingredient-search"
+      >
+
         <div className="ingredient-heading">
-          <span className="section-eyebrow">LET'S GET COOKING</span>
-          <h2>What's in your kitchen?</h2>
+
+          <span className="section-eyebrow">
+            {t("LET'S GET COOKING")}
+          </span>
+
+          <h2>
+            {t("What's in your kitchen?")}
+          </h2>
+
           <p>
-            Your next favorite meal might already be in your fridge.
-            Start with the ingredients you have.
+            {t(
+              'Your next favorite meal might already be in your fridge. Start with the ingredients you have.'
+            )}
           </p>
+
         </div>
 
         <div className="ingredient-search-card">
+
           <IngredientInput
             variant="home"
             onSearch={handleIngredientSearch}
           />
+
         </div>
+
       </section>
 
       {/* HOW IT WORKS */}
+
       <section className="how-section">
+
         <div className="how-heading">
+
           <div>
-            <span className="section-eyebrow">SIMPLE AS THAT</span>
-            <h2>From ingredients to inspiration.</h2>
+            <span className="section-eyebrow">
+              {t('SIMPLE AS THAT')}
+            </span>
+
+            <h2>
+              {t('From ingredients to inspiration.')}
+            </h2>
           </div>
+
           <p>
-            A simpler way to decide what's cooking today.
+            {t(
+              'A simpler way to decide what’s cooking today.'
+            )}
           </p>
+
         </div>
 
         <div className="steps-grid">
+
           {steps.map((step) => (
-            <article className="step-card" key={step.number}>
+            <article
+              className="step-card"
+              key={step.number}
+            >
+
               <div className="step-card-top">
-                <span className="step-number">{step.number}</span>
-                <span className="step-icon">{step.icon}</span>
+
+                <span className="step-number">
+                  {step.number}
+                </span>
+
+                <span className="step-icon">
+                  {step.icon}
+                </span>
+
               </div>
 
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
+              <h3>{t(step.title)}</h3>
+
+              <p>{t(step.description)}</p>
+
               <span className="step-bottom-line" />
+
             </article>
           ))}
+
         </div>
+
       </section>
 
       {/* DISCOVER */}
+
       <section className="discover-section">
+
         <div className="discover-image">
+
           <img
             src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=90"
-            alt="Colorful fresh meal ready to enjoy"
+            alt={t('Colorful fresh meal ready to enjoy')}
           />
+
         </div>
 
         <div className="discover-content">
-          <span className="section-eyebrow">A WORLD OF FLAVORS</span>
+
+          <span className="section-eyebrow">
+            {t('A WORLD OF FLAVORS')}
+          </span>
+
           <h2>
-            Make room for
+            {t('Make room for')}
             <br />
-            <span>something delicious.</span>
+            <span>{t('something delicious.')}</span>
           </h2>
+
           <p>
-            Save the recipes you love, come back to your favorites,
-            and find inspiration for your next kitchen adventure.
+            {t(
+              'Save the recipes you love, come back to your favorites, and find inspiration for your next kitchen adventure.'
+            )}
           </p>
 
-          <Link to="/favorites" className="discover-link">
-            Explore your favorites
-            <ArrowRight size={18} />
+          <Link
+            to="/favorites"
+            className="discover-link"
+          >
+            {t('Explore your favorites')}
+
+            <ArrowRight
+              size={18}
+              style={arrowStyle}
+            />
           </Link>
+
         </div>
+
       </section>
+
     </div>
   )
 }

@@ -1,0 +1,3286 @@
+
+{
+  "version": 1,
+  "description": {
+    "en": "Curated ingredient substitutions for common cooking and baking ingredients. Alternatives are context-specific, not universal.",
+    "ar": "قاعدة بدائل منتقاة لمكونات شائعة في الطهي والخَبز. البدائل مرتبطة بالاستخدام وليست مناسبة لكل الوصفات."
+  },
+  "confidenceLevels": {
+    "high": {
+      "en": "Well-established for the listed use",
+      "ar": "موثوق للاستخدام المذكور"
+    },
+    "conditional": {
+      "en": "Use only in the listed context; results may change",
+      "ar": "استخدمه في السياق المذكور فقط؛ وقد تختلف النتيجة"
+    }
+  },
+  "substitutions": [
+    {
+        "id": "buttermilk",
+        "ingredient": {
+            "en": "Buttermilk",
+            "ar": "لبن مخيض"
+        },
+        "aliases": [
+            "cultured buttermilk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Milk + lemon juice",
+                    "ar": "حليب + عصير ليمون"
+                },
+                "amount": {
+                    "en": "For 1 cup: add 1 tbsp lemon juice to a measuring cup, then add milk to make 1 cup. Rest 5 minutes.",
+                    "ar": "لكوب واحد: أضف ملعقة كبيرة عصير ليمون ثم أكمِل بالحليب حتى يصبح كوبًا. اتركه 5 دقائق."
+                },
+                "uses": [
+                    "baking",
+                    "pancakes",
+                    "quick_breads"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Adds acidity for many baking recipes; it is not identical in flavor or thickness.",
+                    "ar": "يوفر الحموضة اللازمة لكثير من وصفات الخَبز، لكنه لا يطابق اللبن المخيض تمامًا في الطعم أو القوام."
+                },
+                "id": "milk-lemon-juice"
+            },
+            {
+                "name": {
+                    "en": "Plain yogurt",
+                    "ar": "زبادي سادة"
+                },
+                "amount": {
+                    "en": "Use 1 cup plain yogurt for 1 cup buttermilk. Thin with a little milk or water if needed.",
+                    "ar": "استخدم كوبًا من الزبادي السادة بدل كوب اللبن المخيض. خففه بقليل من الحليب أو الماء عند الحاجة."
+                },
+                "uses": [
+                    "baking",
+                    "marinades",
+                    "dressings"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Works well in many batters, marinades and dressings; thickness may vary.",
+                    "ar": "يناسب كثيرًا من العجائن والتتبيلات والصلصات، وقد يحتاج إلى تخفيف حسب قوامه."
+                },
+                "id": "plain-yogurt"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "sour-cream",
+        "ingredient": {
+            "en": "Sour Cream",
+            "ar": "كريمة حامضة"
+        },
+        "aliases": [
+            "soured cream"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Plain Greek yogurt",
+                    "ar": "زبادي يوناني سادة"
+                },
+                "amount": {
+                    "en": "Replace 1 cup with 1 cup; choose full-fat for a closer texture.",
+                    "ar": "استبدل كل كوب بكوب من الزبادي اليوناني السادة، ويفضل كامل الدسم لقوام أقرب."
+                },
+                "uses": [
+                    "dips",
+                    "dressings",
+                    "toppings",
+                    "some_baking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "A tangy, thick alternative. It may be less rich than sour cream.",
+                    "ar": "بديل كثيف وحامضي قليلًا، لكنه قد يكون أقل غنى من الكريمة الحامضة."
+                },
+                "id": "plain-greek-yogurt"
+            },
+            {
+                "name": {
+                    "en": "Plain yogurt",
+                    "ar": "زبادي سادة"
+                },
+                "amount": {
+                    "en": "Use 1 cup for 1 cup in dressings and many sauces; strain if you need a thicker texture.",
+                    "ar": "استخدم كوبًا بدل كوب في الصلصات والتتبيلات، وصفّه إذا احتجت قوامًا أكثر كثافة."
+                },
+                "uses": [
+                    "dips",
+                    "dressings",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Thinner than sour cream; not ideal when the recipe depends on a very thick texture.",
+                    "ar": "قوامه أخف من الكريمة الحامضة، لذلك لا يناسب الوصفات التي تعتمد على كثافة عالية."
+                },
+                "id": "plain-yogurt"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "heavy-cream",
+        "ingredient": {
+            "en": "Heavy Cream",
+            "ar": "كريمة خفق كثيفة"
+        },
+        "aliases": [
+            "heavy whipping cream",
+            "double cream"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Milk + melted butter",
+                    "ar": "حليب + زبدة مذابة"
+                },
+                "amount": {
+                    "en": "For 1 cup heavy cream in sauces: use 3/4 cup milk + 1/3 cup melted butter.",
+                    "ar": "لكوب واحد في الصلصات: استخدم ¾ كوب حليب + ⅓ كوب زبدة مذابة."
+                },
+                "uses": [
+                    "sauces",
+                    "soups",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This mixture does not whip and is not a reliable substitute where whipped cream or thickening is essential.",
+                    "ar": "هذا الخليط لا يصلح للخفق، وليس بديلًا موثوقًا في الوصفات التي تحتاج كريمة مخفوقة أو قوامًا كثيفًا."
+                },
+                "id": "milk-melted-butter"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "light-cream",
+        "ingredient": {
+            "en": "Light Cream",
+            "ar": "كريمة خفيفة"
+        },
+        "aliases": [
+            "single cream"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Milk + melted butter",
+                    "ar": "حليب + زبدة مذابة"
+                },
+                "amount": {
+                    "en": "For 1 cup: use 7/8 cup milk + 3 tbsp melted unsalted butter.",
+                    "ar": "لكوب واحد: استخدم ⅞ كوب حليب + 3 ملاعق كبيرة زبدة غير مملحة مذابة."
+                },
+                "uses": [
+                    "sauces",
+                    "soups",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Suitable for some cooked recipes; it will not behave exactly like cream in every sauce.",
+                    "ar": "يناسب بعض الوصفات المطهية، لكنه لا يتصرف مثل الكريمة تمامًا في كل الصلصات."
+                },
+                "id": "milk-melted-butter"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "whole-milk",
+        "ingredient": {
+            "en": "Whole Milk",
+            "ar": "حليب كامل الدسم"
+        },
+        "aliases": [
+            "full fat milk",
+            "whole milk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Evaporated milk + water",
+                    "ar": "حليب مبخر + ماء"
+                },
+                "amount": {
+                    "en": "For 1 cup: mix 1/2 cup evaporated milk with 1/2 cup water.",
+                    "ar": "لكوب واحد: اخلط نصف كوب حليب مبخر مع نصف كوب ماء."
+                },
+                "uses": [
+                    "baking",
+                    "sauces",
+                    "cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "A practical swap for many recipes; flavor may be slightly different.",
+                    "ar": "بديل عملي لكثير من الوصفات، وقد يختلف الطعم قليلًا."
+                },
+                "id": "evaporated-milk-water"
+            },
+            {
+                "name": {
+                    "en": "Milk powder + water",
+                    "ar": "حليب بودرة + ماء"
+                },
+                "amount": {
+                    "en": "Reconstitute according to the package to make 1 cup of milk.",
+                    "ar": "أعد تحضير الحليب البودرة حسب تعليمات العبوة للحصول على كوب حليب."
+                },
+                "uses": [
+                    "baking",
+                    "cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Follow the product directions because powder concentration differs by brand.",
+                    "ar": "اتبع تعليمات المنتج لأن تركيز الحليب البودرة يختلف بين الأنواع."
+                },
+                "id": "milk-powder-water"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "skim-milk",
+        "ingredient": {
+            "en": "Skim Milk",
+            "ar": "حليب خالي الدسم"
+        },
+        "aliases": [
+            "fat free milk",
+            "nonfat milk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Reconstituted nonfat dry milk",
+                    "ar": "حليب خالي الدسم من البودرة"
+                },
+                "amount": {
+                    "en": "Mix about 1/3 cup nonfat dry milk with water to make 1 cup, following the package if it differs.",
+                    "ar": "اخلط نحو ثلث كوب من الحليب البودرة خالي الدسم مع الماء حتى تحصل على كوب، واتبع تعليمات العبوة إذا اختلفت."
+                },
+                "uses": [
+                    "baking",
+                    "cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Use the package ratio for the specific product.",
+                    "ar": "استخدم النسبة المكتوبة على عبوة المنتج نفسه."
+                },
+                "id": "reconstituted-nonfat-dry-milk"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "evaporated-milk",
+        "ingredient": {
+            "en": "Evaporated Milk",
+            "ar": "حليب مبخر"
+        },
+        "aliases": [
+            "evaporated milk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Whole milk",
+                    "ar": "حليب كامل الدسم"
+                },
+                "amount": {
+                    "en": "Use an equal amount in some soups and sauces; simmer longer if you need a thicker result.",
+                    "ar": "استخدم كمية مساوية في بعض الشوربات والصلصات، واتركها تتسبك أكثر إذا احتجت قوامًا أثقل."
+                },
+                "uses": [
+                    "soups",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Regular milk is thinner and less concentrated; the final dish may be less rich.",
+                    "ar": "الحليب العادي أخف وأقل تركيزًا، وقد تكون النتيجة أقل غنى."
+                },
+                "id": "whole-milk"
+            },
+            {
+                "name": {
+                    "en": "Milk powder + water",
+                    "ar": "حليب بودرة + ماء"
+                },
+                "amount": {
+                    "en": "Prepare a concentrated milk mixture according to the product directions; do not assume a universal ratio.",
+                    "ar": "حضّر خليط حليب أكثر تركيزًا حسب تعليمات المنتج، ولا تفترض وجود نسبة واحدة لكل الأنواع."
+                },
+                "uses": [
+                    "cooking",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This depends strongly on the powder brand and concentration.",
+                    "ar": "تعتمد النتيجة بدرجة كبيرة على نوع الحليب البودرة وتركيزه."
+                },
+                "id": "milk-powder-water"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "sweetened-condensed-milk",
+        "ingredient": {
+            "en": "Sweetened Condensed Milk",
+            "ar": "حليب مكثف محلى"
+        },
+        "aliases": [
+            "condensed milk",
+            "sweetened condensed milk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Evaporated milk + sugar",
+                    "ar": "حليب مبخر + سكر"
+                },
+                "amount": {
+                    "en": "For a 14 oz can: use about 1 cup evaporated milk + 1 1/4 cups sugar; heat until sugar dissolves.",
+                    "ar": "بدل عبوة 14 أونصة: استخدم نحو كوب حليب مبخر + كوب وربع سكر، وسخّن حتى يذوب السكر."
+                },
+                "uses": [
+                    "desserts",
+                    "sweets"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This is a cooked substitute; texture and final yield can vary. Cool before using.",
+                    "ar": "هذا بديل يُحضّر بالتسخين، وقد يختلف قوامه والكمية النهائية. اتركه يبرد قبل الاستخدام."
+                },
+                "id": "evaporated-milk-sugar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "plain-yogurt",
+        "ingredient": {
+            "en": "Plain Yogurt",
+            "ar": "زبادي سادة"
+        },
+        "aliases": [
+            "plain yoghurt",
+            "natural yogurt"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Sour cream",
+                    "ar": "كريمة حامضة"
+                },
+                "amount": {
+                    "en": "Use 1 cup for 1 cup when a thicker, richer result is acceptable.",
+                    "ar": "استخدم كوبًا بدل كوب عندما يكون القوام الأكثر كثافة والغنى مناسبًا للوصفة."
+                },
+                "uses": [
+                    "dips",
+                    "dressings",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Sour cream is richer and may taste less tangy.",
+                    "ar": "الكريمة الحامضة أغنى في القوام وقد تكون أقل حموضة."
+                },
+                "id": "sour-cream"
+            },
+            {
+                "name": {
+                    "en": "Buttermilk",
+                    "ar": "لبن مخيض"
+                },
+                "amount": {
+                    "en": "Use an equal amount in some baking recipes, but reduce other liquid if the batter becomes too thin.",
+                    "ar": "استخدم كمية مساوية في بعض المخبوزات، وقلل السوائل الأخرى إذا أصبح الخليط سائلًا أكثر من اللازم."
+                },
+                "uses": [
+                    "baking",
+                    "pancakes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Buttermilk is thinner; adjust the recipe liquid carefully.",
+                    "ar": "اللبن المخيض أخف قوامًا؛ اضبط كمية السوائل في الوصفة بحذر."
+                },
+                "id": "buttermilk"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+
+    {
+        "id": "mayonnaise",
+        "ingredient": {
+            "en": "Mayonnaise",
+            "ar": "مايونيز"
+        },
+        "aliases": [
+            "mayo"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Plain yogurt",
+                    "ar": "زبادي سادة"
+                },
+                "amount": {
+                    "en": "Use an equal amount in dips, dressings and some salads.",
+                    "ar": "استخدم كمية مساوية في الصلصات والتتبيلات وبعض السلطات."
+                },
+                "uses": [
+                    "dips",
+                    "dressings",
+                    "salads"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Less rich and more tangy than mayonnaise; not a universal baking swap.",
+                    "ar": "أقل غنى وأكثر حموضة من المايونيز، وليس بديلًا عامًا في المخبوزات."
+                },
+                "id": "plain-yogurt"
+            },
+            {
+                "name": {
+                    "en": "Sour cream",
+                    "ar": "كريمة حامضة"
+                },
+                "amount": {
+                    "en": "Use an equal amount in dips and creamy salads.",
+                    "ar": "استخدم كمية مساوية في الصلصات والسلطات الكريمية."
+                },
+                "uses": [
+                    "dips",
+                    "salads"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Changes flavor and richness; adjust seasoning to taste.",
+                    "ar": "يغيّر النكهة ودرجة الغنى؛ اضبط التوابل حسب الرغبة."
+                },
+                "id": "sour-cream"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "butter",
+        "ingredient": {
+            "en": "Butter",
+            "ar": "زبدة"
+        },
+        "aliases": [
+            "salted butter"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Margarine",
+                    "ar": "مارجرين"
+                },
+                "amount": {
+                    "en": "Use 1 cup margarine for 1 cup butter in many cooking and baking recipes.",
+                    "ar": "استخدم كوب مارجرين بدل كوب زبدة في كثير من وصفات الطهي والخَبز."
+                },
+                "uses": [
+                    "baking",
+                    "cooking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Choose regular block margarine, not low-fat spread; flavor and baking results may differ.",
+                    "ar": "اختر المارجرين العادي الصلب، وليس الأنواع قليلة الدسم؛ فقد يختلف الطعم ونتيجة الخَبز."
+                },
+                "id": "margarine"
+            },
+            {
+                "name": {
+                    "en": "Vegetable oil",
+                    "ar": "زيت نباتي"
+                },
+                "amount": {
+                    "en": "For recipes using melted butter, use an equal amount of oil as a starting point.",
+                    "ar": "في الوصفات التي تستخدم زبدة مذابة، ابدأ بكمية مساوية من الزيت."
+                },
+                "uses": [
+                    "baking",
+                    "sauteing"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Oil has no butter flavor and changes texture; do not use this as a universal swap for solid butter.",
+                    "ar": "الزيت لا يمتلك نكهة الزبدة ويغيّر القوام؛ لا تستخدمه بديلًا عامًا للزبدة الصلبة."
+                },
+                "id": "vegetable-oil"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "unsalted-butter",
+        "ingredient": {
+            "en": "Unsalted Butter",
+            "ar": "زبدة غير مملحة"
+        },
+        "aliases": [
+            "un salted butter"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Salted butter",
+                    "ar": "زبدة مملحة"
+                },
+                "amount": {
+                    "en": "Use an equal amount and reduce or omit some added salt in the recipe.",
+                    "ar": "استخدم كمية مساوية وقلل الملح المضاف أو احذفه حسب الوصفة."
+                },
+                "uses": [
+                    "baking",
+                    "cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Salt levels vary by brand, so adjust to taste.",
+                    "ar": "تختلف كمية الملح حسب النوع، لذلك اضبطها حسب الرغبة."
+                },
+                "id": "salted-butter"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "vegetable-oil",
+        "ingredient": {
+            "en": "Vegetable Oil",
+            "ar": "زيت نباتي"
+        },
+        "aliases": [
+            "neutral oil",
+            "cooking oil"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Melted butter",
+                    "ar": "زبدة مذابة"
+                },
+                "amount": {
+                    "en": "Use an equal amount in many sautéing and baking recipes where butter flavor is welcome.",
+                    "ar": "استخدم كمية مساوية في كثير من وصفات التشويح والخَبز التي تناسبها نكهة الزبدة."
+                },
+                "uses": [
+                    "baking",
+                    "sauteing"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Butter contains water and milk solids, so the texture and browning may change.",
+                    "ar": "تحتوي الزبدة على ماء ومواد لبنية، لذلك قد يتغير القوام والتحمير."
+                },
+                "id": "melted-butter"
+            },
+            {
+                "name": {
+                    "en": "Unsweetened applesauce",
+                    "ar": "صلصة تفاح غير محلاة"
+                },
+                "amount": {
+                    "en": "For some moist baked goods, replace up to half the oil with an equal amount of applesauce.",
+                    "ar": "في بعض المخبوزات الرطبة، استبدل حتى نصف كمية الزيت بكمية مساوية من صلصة التفاح."
+                },
+                "uses": [
+                    "muffins",
+                    "quick_breads",
+                    "cakes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Reduces fat and can make the crumb denser; do not assume a full replacement works in every recipe.",
+                    "ar": "يقلل الدهون وقد يجعل القوام الداخلي أكثر كثافة؛ لا تفترض أن الاستبدال الكامل ينجح في كل وصفة."
+                },
+                "id": "unsweetened-applesauce"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "egg",
+        "ingredient": {
+            "en": "Egg",
+            "ar": "بيض"
+        },
+        "aliases": [
+            "large egg",
+            "whole egg",
+            "eggs"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Ground flaxseed + water",
+                    "ar": "بذور كتان مطحونة + ماء"
+                },
+                "amount": {
+                    "en": "For 1 egg in many cookies and quick breads: mix 1 tbsp ground flaxseed with 3 tbsp water; rest until gel-like.",
+                    "ar": "لبيضة واحدة في كثير من أنواع البسكويت والخبز السريع: اخلط ملعقة كبيرة بذور كتان مطحونة مع 3 ملاعق ماء واتركها حتى تتماسك."
+                },
+                "uses": [
+                    "cookies",
+                    "quick_breads",
+                    "some_baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Adds binding and moisture but does not provide the same lift or structure as an egg. Not suitable for every cake, custard or meringue.",
+                    "ar": "يوفر التماسك والرطوبة لكنه لا يعطي الارتفاع أو البنية نفسها التي يوفرها البيض. لا يناسب كل أنواع الكيك أو الكاسترد أو الميرنج."
+                },
+                "id": "ground-flaxseed-water"
+            },
+            {
+                "name": {
+                    "en": "Commercial liquid egg substitute",
+                    "ar": "بديل بيض سائل تجاري"
+                },
+                "amount": {
+                    "en": "Use 1/4 cup for 1 large egg, following the product label.",
+                    "ar": "استخدم ربع كوب بدل بيضة كبيرة، مع اتباع تعليمات المنتج."
+                },
+                "uses": [
+                    "baking",
+                    "scrambled_egg_style_cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Check the product label; egg substitutes differ in composition and intended use.",
+                    "ar": "راجع ملصق المنتج؛ فبدائل البيض تختلف في تركيبها والاستخدامات المخصصة لها."
+                },
+                "id": "commercial-liquid-egg-substitute"
+            },
+            {
+                "name": {
+                    "en": "Mashed banana",
+                    "ar": "موز مهروس"
+                },
+                "amount": {
+                    "en": "Use about 1/2 medium banana for 1 egg in selected sweet quick breads or muffins.",
+                    "ar": "استخدم نحو نصف موزة متوسطة مهروسة بدل بيضة في بعض أنواع الخبز الحلو السريع أو المافن."
+                },
+                "uses": [
+                    "muffins",
+                    "sweet_quick_breads"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Adds banana flavor and moisture; not suitable for savory recipes or recipes relying on egg structure.",
+                    "ar": "يضيف نكهة الموز والرطوبة؛ لا يناسب الوصفات المالحة أو الوصفات التي تعتمد على بنية البيض."
+                },
+                "id": "mashed-banana"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "egg-white",
+        "ingredient": {
+            "en": "Egg White",
+            "ar": "بياض البيض"
+        },
+        "aliases": [
+            "egg whites"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Meringue powder + water",
+                    "ar": "بودرة ميرنج + ماء"
+                },
+                "amount": {
+                    "en": "Use the product's label ratio; one published guide uses 2 tbsp meringue powder + 3 tbsp water for 1 egg white.",
+                    "ar": "اتبع نسبة العبوة؛ أحد الأدلة يذكر ملعقتين كبيرتين من بودرة الميرنج مع 3 ملاعق ماء بدل بياض بيضة."
+                },
+                "uses": [
+                    "icing",
+                    "meringue_style_baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Use a product specifically intended for this purpose and follow its directions.",
+                    "ar": "استخدم منتجًا مخصصًا لهذا الغرض واتبع تعليماته."
+                },
+                "id": "meringue-powder-water"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "baking-powder",
+        "ingredient": {
+            "en": "Baking Powder",
+            "ar": "بيكنج باودر"
+        },
+        "aliases": [
+            "baking powder"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Baking soda + cream of tartar + cornstarch",
+                    "ar": "بيكربونات الصوديوم + كريم التارتار + نشا"
+                },
+                "amount": {
+                    "en": "For 1 tsp baking powder: mix 1/4 tsp baking soda + 1/2 tsp cream of tartar + 1/4 tsp cornstarch.",
+                    "ar": "لملعقة صغيرة بيكنج باودر: اخلط ربع ملعقة صغيرة بيكربونات صوديوم + نصف ملعقة كريم تارتار + ربع ملعقة نشا."
+                },
+                "uses": [
+                    "baking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Mix just before use. Cream of tartar provides the acid; do not omit it.",
+                    "ar": "اخلط المكونات قبل الاستخدام مباشرة. كريم التارتار يوفر الحموضة اللازمة؛ لا تحذفه."
+                },
+                "id": "baking-soda-cream-of-tartar-cornstarch"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "baking-soda",
+        "ingredient": {
+            "en": "Baking Soda",
+            "ar": "بيكربونات الصوديوم"
+        },
+        "aliases": [
+            "bicarbonate of soda",
+            "sodium bicarbonate"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Baking powder",
+                    "ar": "بيكنج باودر"
+                },
+                "amount": {
+                    "en": "A rough guide is 4 tsp baking powder for 1 tsp baking soda, but the recipe's acidity and salt need adjustment.",
+                    "ar": "قاعدة تقريبية: 4 ملاعق صغيرة بيكنج باودر بدل ملعقة صغيرة بيكربونات، لكن يجب مراعاة حموضة الوصفة وملحها."
+                },
+                "uses": [
+                    "baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This can change the flavor and rise; use only when the recipe can tolerate the added powder and salt.",
+                    "ar": "قد يغيّر الطعم والارتفاع؛ استخدمه فقط عندما تتحمل الوصفة زيادة البيكنج باودر والملح."
+                },
+                "id": "baking-powder"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "all-purpose-flour",
+        "ingredient": {
+            "en": "All-Purpose Flour",
+            "ar": "دقيق متعدد الاستخدامات"
+        },
+        "aliases": [
+            "plain flour",
+            "all purpose flour"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cake flour",
+                    "ar": "دقيق الكيك"
+                },
+                "amount": {
+                    "en": "For 1 cup all-purpose flour, use about 1 cup + 2 tbsp cake flour as a starting point; results vary by recipe.",
+                    "ar": "لكوب دقيق متعدد الاستخدامات، استخدم نحو كوب وملعقتين كبيرتين من دقيق الكيك كبداية؛ تختلف النتيجة حسب الوصفة."
+                },
+                "uses": [
+                    "some_cakes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Cake flour has less protein and is not advised for cookies or quick breads as a direct swap.",
+                    "ar": "دقيق الكيك أقل في البروتين، ولا يُنصح به بديلًا مباشرًا للبسكويت أو الخبز السريع."
+                },
+                "id": "cake-flour"
+            },
+            {
+                "name": {
+                    "en": "Self-rising flour",
+                    "ar": "دقيق ذاتي التخمير"
+                },
+                "amount": {
+                    "en": "Use 1 cup, but omit the recipe's baking powder and salt; adjust only if its leavening needs match.",
+                    "ar": "استخدم كوبًا واحدًا، لكن احذف البيكنج باودر والملح الموجودين في الوصفة؛ وتأكد من ملاءمة كمية الرفع المطلوبة."
+                },
+                "uses": [
+                    "some_baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Self-rising flour already contains leavening and salt, so it is not a simple 1:1 swap in every recipe.",
+                    "ar": "يحتوي الدقيق ذاتي التخمير بالفعل على مواد رافعة وملح، لذلك ليس بديلًا مباشرًا في كل الوصفات."
+                },
+                "id": "self-rising-flour"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+
+    {
+        "id": "cake-flour",
+        "ingredient": {
+            "en": "Cake Flour",
+            "ar": "دقيق الكيك"
+        },
+        "aliases": [
+            "cake flour"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "All-purpose flour + cornstarch",
+                    "ar": "دقيق متعدد الاستخدامات + نشا"
+                },
+                "amount": {
+                    "en": "For 1 cup cake flour: use 1 cup minus 2 tbsp all-purpose flour + 2 tbsp cornstarch; whisk well.",
+                    "ar": "لكوب دقيق كيك: استخدم كوبًا ناقص ملعقتين كبيرتين من الدقيق متعدد الاستخدامات + ملعقتين كبيرتين نشا، واخلط جيدًا."
+                },
+                "uses": [
+                    "cakes",
+                    "tender_bakes"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "This approximates lower-protein cake flour; measure carefully.",
+                    "ar": "هذا يقارب دقيق الكيك الأقل في البروتين؛ احرص على القياس بدقة."
+                },
+                "id": "all-purpose-flour-cornstarch"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "self-rising-flour",
+        "ingredient": {
+            "en": "Self-Rising Flour",
+            "ar": "دقيق ذاتي التخمير"
+        },
+        "aliases": [
+            "self rising flour",
+            "self-raising flour"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "All-purpose flour + baking powder + salt",
+                    "ar": "دقيق متعدد الاستخدامات + بيكنج باودر + ملح"
+                },
+                "amount": {
+                    "en": "For 1 cup: combine 1 cup all-purpose flour + 1 1/2 tsp baking powder + 1/4 tsp salt.",
+                    "ar": "لكوب واحد: اخلط كوب دقيق متعدد الاستخدامات + ملعقة ونصف صغيرة بيكنج باودر + ربع ملعقة صغيرة ملح."
+                },
+                "uses": [
+                    "baking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Use only when the recipe calls for self-rising flour; account for any salt or baking powder already listed.",
+                    "ar": "استخدمه عندما تطلب الوصفة دقيقًا ذاتي التخمير، واحذف أو عدّل أي ملح أو بيكنج باودر مذكور بالفعل."
+                },
+                "id": "all-purpose-flour-baking-powder-salt"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "cornstarch",
+        "ingredient": {
+            "en": "Cornstarch",
+            "ar": "نشا الذرة"
+        },
+        "aliases": [
+            "corn starch",
+            "cornflour"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "All-purpose flour",
+                    "ar": "دقيق متعدد الاستخدامات"
+                },
+                "amount": {
+                    "en": "Use about 2 tbsp flour for 1 tbsp cornstarch when thickening a sauce.",
+                    "ar": "استخدم نحو ملعقتين كبيرتين دقيق بدل ملعقة كبيرة نشا عند تكثيف الصلصة."
+                },
+                "uses": [
+                    "sauces",
+                    "gravies",
+                    "soups"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Flour may make the sauce less clear and can need longer cooking to remove its raw taste.",
+                    "ar": "قد يجعل الدقيق الصلصة أقل شفافية وقد يحتاج إلى طهي أطول للتخلص من طعمه النيئ."
+                },
+                "id": "all-purpose-flour"
+            },
+            {
+                "name": {
+                    "en": "Arrowroot powder",
+                    "ar": "مسحوق الأروروت"
+                },
+                "amount": {
+                    "en": "Use about the same amount as cornstarch for many sauces; add near the end.",
+                    "ar": "استخدم كمية مساوية تقريبًا من الأروروت في كثير من الصلصات، وأضفه قرب نهاية الطهي."
+                },
+                "uses": [
+                    "sauces",
+                    "fruit_fillings"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Avoid prolonged boiling; texture can become slippery or break down depending on the recipe.",
+                    "ar": "تجنب الغليان الطويل؛ فقد يصبح القوام زلقًا أو يضعف حسب الوصفة."
+                },
+                "id": "arrowroot-powder"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "arrowroot",
+        "ingredient": {
+            "en": "Arrowroot",
+            "ar": "مسحوق الأروروت"
+        },
+        "aliases": [
+            "arrowroot powder",
+            "arrowroot starch"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cornstarch",
+                    "ar": "نشا الذرة"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp cornstarch for 1 tsp arrowroot as a starting point.",
+                    "ar": "ابدأ بملعقة صغيرة نشا بدل ملعقة صغيرة أروروت."
+                },
+                "uses": [
+                    "sauces",
+                    "fruit_fillings"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Suitable for many thickening uses; the finish may be less glossy.",
+                    "ar": "يناسب كثيرًا من استخدامات التكثيف، وقد تكون اللمعة أقل."
+                },
+                "id": "cornstarch"
+            },
+            {
+                "name": {
+                    "en": "All-purpose flour",
+                    "ar": "دقيق متعدد الاستخدامات"
+                },
+                "amount": {
+                    "en": "Use about 1 tbsp flour for 1 tsp arrowroot when thickening, then cook thoroughly.",
+                    "ar": "استخدم نحو ملعقة كبيرة دقيق بدل ملعقة صغيرة أروروت للتكثيف، ثم اطهِ جيدًا."
+                },
+                "uses": [
+                    "soups",
+                    "gravies"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Flour gives a cloudier, heavier result and requires cooking.",
+                    "ar": "يعطي الدقيق نتيجة أكثر عتامة وثقلًا ويحتاج إلى الطهي."
+                },
+                "id": "all-purpose-flour"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "bread-crumbs",
+        "ingredient": {
+            "en": "Bread Crumbs",
+            "ar": "فتات الخبز"
+        },
+        "aliases": [
+            "breadcrumbs",
+            "bread crumbs",
+            "dry bread crumbs"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cracker crumbs",
+                    "ar": "فتات البسكويت المالح"
+                },
+                "amount": {
+                    "en": "Use an equal amount in coatings or baked toppings.",
+                    "ar": "استخدم كمية مساوية في التغليف أو الطبقة العلوية للأطباق المخبوزة."
+                },
+                "uses": [
+                    "coating",
+                    "baked_topping"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Choose plain crackers; seasoned crackers will change the flavor.",
+                    "ar": "اختر بسكويتًا مالحًا سادة؛ فالأنواع المتبلة ستغيّر نكهة الطبق."
+                },
+                "id": "cracker-crumbs"
+            },
+            {
+                "name": {
+                    "en": "Ground oats",
+                    "ar": "شوفان مطحون"
+                },
+                "amount": {
+                    "en": "Use an equal amount as a binder in selected meatballs or toppings.",
+                    "ar": "استخدم كمية مساوية كمادة رابطة في بعض وصفات كرات اللحم أو الطبقات العلوية."
+                },
+                "uses": [
+                    "meatballs",
+                    "baked_topping"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Texture is softer and less crisp than breadcrumbs.",
+                    "ar": "القوام أكثر طراوة وأقل قرمشة من فتات الخبز."
+                },
+                "id": "ground-oats"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    },
+    {
+        "id": "panko",
+        "ingredient": {
+            "en": "Panko",
+            "ar": "بانكو (فتات خبز ياباني)"
+        },
+        "aliases": [
+            "panko breadcrumbs",
+            "japanese breadcrumbs"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Regular dry breadcrumbs",
+                    "ar": "فتات خبز جاف عادي"
+                },
+                "amount": {
+                    "en": "Use an equal amount for coating; add a little oil if you want more browning.",
+                    "ar": "استخدم كمية مساوية للتغليف؛ أضف قليلًا من الزيت إذا أردت تحميرًا أفضل."
+                },
+                "uses": [
+                    "coating",
+                    "fried_food",
+                    "baked_topping"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Regular crumbs are usually finer and give a denser, less airy crunch.",
+                    "ar": "فتات الخبز العادي غالبًا أنعم ويعطي قرمشة أكثر كثافة وأقل خفة."
+                },
+                "id": "regular-dry-breadcrumbs"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "brown-sugar",
+        "ingredient": {
+            "en": "Brown Sugar",
+            "ar": "سكر بني"
+        },
+        "aliases": [
+            "light brown sugar",
+            "brown sugar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Granulated sugar + molasses",
+                    "ar": "سكر أبيض + دبس السكر"
+                },
+                "amount": {
+                    "en": "For 1 cup packed brown sugar: combine 1 cup granulated sugar with about 1 tbsp molasses.",
+                    "ar": "لكوب سكر بني مضغوط: اخلط كوب سكر أبيض مع نحو ملعقة كبيرة دبس."
+                },
+                "uses": [
+                    "baking",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Mix until evenly colored; dark brown sugar may need more molasses.",
+                    "ar": "اخلط حتى يتوزع اللون بالتساوي؛ وقد يحتاج السكر البني الداكن إلى دبس أكثر."
+                },
+                "id": "granulated-sugar-molasses"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "dark-brown-sugar",
+        "ingredient": {
+            "en": "Dark Brown Sugar",
+            "ar": "سكر بني داكن"
+        },
+        "aliases": [
+            "dark brown sugar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Granulated sugar + molasses",
+                    "ar": "سكر أبيض + دبس السكر"
+                },
+                "amount": {
+                    "en": "For 1 cup: combine 1 cup granulated sugar with 2–3 tbsp molasses.",
+                    "ar": "لكوب واحد: اخلط كوب سكر أبيض مع ملعقتين إلى 3 ملاعق كبيرة دبس."
+                },
+                "uses": [
+                    "baking",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "The result approximates the deeper molasses flavor of dark brown sugar.",
+                    "ar": "تقترب النتيجة من نكهة الدبس الأعمق في السكر البني الداكن."
+                },
+                "id": "granulated-sugar-molasses"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "powdered-sugar",
+        "ingredient": {
+            "en": "Powdered Sugar",
+            "ar": "سكر بودرة"
+        },
+        "aliases": [
+            "confectioners sugar",
+            "icing sugar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Granulated sugar + cornstarch, finely blended",
+                    "ar": "سكر حبيبي + نشا مطحون ناعمًا"
+                },
+                "amount": {
+                    "en": "Blend 1 cup granulated sugar with 1 tsp cornstarch until powdery.",
+                    "ar": "اطحن كوب سكر حبيبي مع ملعقة صغيرة نشا حتى يصبح الخليط ناعمًا كالبودرة."
+                },
+                "uses": [
+                    "icing",
+                    "dusting",
+                    "some_baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Homemade powder may be grainier; sift before use. Not ideal for every smooth icing.",
+                    "ar": "قد يكون السكر المنزلي أكثر خشونة؛ انخله قبل الاستخدام. لا يناسب كل أنواع التغطية الناعمة."
+                },
+                "id": "granulated-sugar-cornstarch-finely-blended"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac"
+        ]
+    }
+
+    ,{
+        "id": "honey",
+        "ingredient": {
+            "en": "Honey",
+            "ar": "عسل"
+        },
+        "aliases": [
+            "honey"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Pure maple syrup",
+                    "ar": "شراب القيقب النقي"
+                },
+                "amount": {
+                    "en": "Use an equal amount in many sauces, dressings and some baking recipes.",
+                    "ar": "استخدم كمية مساوية في كثير من الصلصات والتتبيلات وبعض المخبوزات."
+                },
+                "uses": [
+                    "sauces",
+                    "dressings",
+                    "some_baking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Flavor differs; in baking, liquid and browning may change.",
+                    "ar": "تختلف النكهة؛ وفي المخبوزات قد تتغير السوائل ودرجة التحمير."
+                },
+                "id": "pure-maple-syrup"
+            },
+            {
+                "name": {
+                    "en": "Granulated sugar + recipe liquid",
+                    "ar": "سكر حبيبي + سائل الوصفة"
+                },
+                "amount": {
+                    "en": "For 1 cup honey, a guide uses about 1 1/4 cups sugar plus 1/2 cup recipe liquid; adjust the recipe carefully.",
+                    "ar": "بدل كوب عسل، يستخدم أحد الأدلة نحو كوب وربع سكر مع نصف كوب من سائل الوصفة؛ اضبط الوصفة بحذر."
+                },
+                "uses": [
+                    "baking",
+                    "cooking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This changes sweetness and moisture; it is not a simple equal-volume swap.",
+                    "ar": "يغيّر هذا البديل الحلاوة والرطوبة، وليس استبدالًا مباشرًا بالحجم نفسه."
+                },
+                "id": "granulated-sugar-recipe-liquid"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "molasses",
+        "ingredient": {
+            "en": "Molasses",
+            "ar": "دبس السكر"
+        },
+        "aliases": [
+            "blackstrap molasses",
+            "treacle"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Honey",
+                    "ar": "عسل"
+                },
+                "amount": {
+                    "en": "Use an equal amount in some sauces and baking, adjusting flavor and liquid as needed.",
+                    "ar": "استخدم كمية مساوية في بعض الصلصات والمخبوزات، مع ضبط النكهة والسوائل عند الحاجة."
+                },
+                "uses": [
+                    "baking",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Honey is lighter and sweeter, with a different flavor profile.",
+                    "ar": "العسل أخف وأحلى وله نكهة مختلفة."
+                },
+                "id": "honey"
+            },
+            {
+                "name": {
+                    "en": "Dark corn syrup",
+                    "ar": "شراب ذرة داكن"
+                },
+                "amount": {
+                    "en": "Use an equal amount where the recipe mainly needs sweetness and moisture.",
+                    "ar": "استخدم كمية مساوية عندما تحتاج الوصفة أساسًا إلى الحلاوة والرطوبة."
+                },
+                "uses": [
+                    "baking",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "It lacks molasses' distinctive flavor and mineral notes.",
+                    "ar": "لا يمتلك النكهة المميزة للدبس."
+                },
+                "id": "dark-corn-syrup"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "garlic",
+        "ingredient": {
+            "en": "Garlic",
+            "ar": "ثوم"
+        },
+        "aliases": [
+            "garlic clove",
+            "fresh garlic",
+            "garlic cloves"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Garlic powder",
+                    "ar": "مسحوق الثوم"
+                },
+                "amount": {
+                    "en": "Start with 1/8 tsp garlic powder for 1 small clove; adjust to taste.",
+                    "ar": "ابدأ ب⅛ ملعقة صغيرة مسحوق ثوم بدل فص صغير، ثم اضبط حسب الرغبة."
+                },
+                "uses": [
+                    "savory_cooking",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Powder is more concentrated and has a different texture; add gradually.",
+                    "ar": "المسحوق أكثر تركيزًا ويختلف في القوام؛ أضفه تدريجيًا."
+                },
+                "id": "garlic-powder"
+            },
+            {
+                "name": {
+                    "en": "Dried minced garlic",
+                    "ar": "ثوم مجفف مفروم"
+                },
+                "amount": {
+                    "en": "Use about 1/8 tsp as a starting point for 1 small clove, then adjust.",
+                    "ar": "ابدأ بنحو ⅛ ملعقة صغيرة بدل فص صغير، ثم اضبط الكمية."
+                },
+                "uses": [
+                    "savory_cooking",
+                    "soups",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Allow it time to rehydrate in moist dishes.",
+                    "ar": "امنحه وقتًا ليمتص السوائل في الأطباق الرطبة."
+                },
+                "id": "dried-minced-garlic"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "mccormick",
+            "almanac"
+        ]
+    },
+    {
+        "id": "onion",
+        "ingredient": {
+            "en": "Onion",
+            "ar": "بصل"
+        },
+        "aliases": [
+            "fresh onion",
+            "chopped onion",
+            "yellow onion"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried minced onion",
+                    "ar": "بصل مجفف مفروم"
+                },
+                "amount": {
+                    "en": "For 1/4 cup chopped onion, use about 1 tbsp dried minced onion.",
+                    "ar": "بدل ربع كوب بصل مفروم، استخدم نحو ملعقة كبيرة بصل مجفف مفروم."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "cooked_dishes"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Best in cooked dishes where it can rehydrate; it will not provide fresh onion crunch.",
+                    "ar": "يناسب الأطباق المطهية التي يمكن أن يمتص فيها الرطوبة؛ ولا يعطي قرمشة البصل الطازج."
+                },
+                "id": "dried-minced-onion"
+            },
+            {
+                "name": {
+                    "en": "Onion powder",
+                    "ar": "مسحوق البصل"
+                },
+                "amount": {
+                    "en": "For 1/4 cup chopped onion, start with about 1 1/2 tsp onion powder.",
+                    "ar": "بدل ربع كوب بصل مفروم، ابدأ بنحو ملعقة ونصف صغيرة مسحوق بصل."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "cooked_dishes"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Powder dissolves into the dish and gives no onion pieces or texture.",
+                    "ar": "يذوب المسحوق داخل الطبق ولا يعطي قطعًا أو قوامًا مثل البصل."
+                },
+                "id": "onion-powder"
+            }
+        ],
+        "sourceIds": [
+            "texas-am",
+            "almanac",
+            "mccormick"
+        ]
+    },
+    {
+        "id": "shallot",
+        "ingredient": {
+            "en": "Shallot",
+            "ar": "كراث صغير (شالوت)"
+        },
+        "aliases": [
+            "shallots",
+            "eschalot"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Red onion",
+                    "ar": "بصل أحمر"
+                },
+                "amount": {
+                    "en": "Use an equal amount, finely chopped; start with slightly less if the onion is strong.",
+                    "ar": "استخدم كمية مساوية مفرومة ناعمًا؛ وابدأ بكمية أقل قليلًا إذا كان البصل قوي النكهة."
+                },
+                "uses": [
+                    "sauces",
+                    "dressings",
+                    "sauteing"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Red onion is sharper and less delicate than shallot.",
+                    "ar": "البصل الأحمر أقوى وأقل رقة في النكهة من الشالوت."
+                },
+                "id": "red-onion"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "fresh-ginger",
+        "ingredient": {
+            "en": "Fresh Ginger",
+            "ar": "زنجبيل طازج"
+        },
+        "aliases": [
+            "ginger root",
+            "fresh ginger"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Ground ginger",
+                    "ar": "زنجبيل مطحون"
+                },
+                "amount": {
+                    "en": "For 1 tbsp fresh grated ginger, start with about 1/4 tsp ground ginger and adjust to taste.",
+                    "ar": "بدل ملعقة كبيرة زنجبيل طازج مبشور، ابدأ بنحو ربع ملعقة صغيرة زنجبيل مطحون واضبط حسب الرغبة."
+                },
+                "uses": [
+                    "baking",
+                    "sauces",
+                    "marinades",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Ground ginger is warmer and less fresh-tasting; use less at first.",
+                    "ar": "الزنجبيل المطحون أكثر دفئًا وأقل انتعاشًا؛ ابدأ بكمية قليلة."
+                },
+                "id": "ground-ginger"
+            }
+        ],
+        "sourceIds": []
+    },
+    {
+        "id": "fresh-basil",
+        "ingredient": {
+            "en": "Fresh Basil",
+            "ar": "ريحان طازج"
+        },
+        "aliases": [
+            "basil leaves",
+            "fresh basil leaves"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried basil",
+                    "ar": "ريحان مجفف"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried basil for 1 tbsp chopped fresh basil.",
+                    "ar": "استخدم نحو ملعقة صغيرة ريحان مجفف بدل ملعقة كبيرة ريحان طازج مفروم."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "stews"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Best in cooked dishes; dried basil is not a good replacement when basil is the main raw ingredient, such as pesto.",
+                    "ar": "يناسب الأطباق المطهية؛ ولا يعد بديلًا جيدًا عندما يكون الريحان هو المكوّن الأساسي النيئ مثل البيستو."
+                },
+                "id": "dried-basil"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+    {
+        "id": "fresh-oregano",
+        "ingredient": {
+            "en": "Fresh Oregano",
+            "ar": "أوريجانو طازج"
+        },
+        "aliases": [
+            "oregano leaves",
+            "fresh oregano"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried oregano",
+                    "ar": "أوريجانو مجفف"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried oregano for 1 tbsp fresh chopped oregano.",
+                    "ar": "استخدم نحو ملعقة صغيرة أوريجانو مجفف بدل ملعقة كبيرة طازج مفروم."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "stews",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Add dried oregano earlier in longer cooking; it is more concentrated.",
+                    "ar": "أضف الأوريجانو المجفف مبكرًا في الطهي الطويل؛ فهو أكثر تركيزًا."
+                },
+                "id": "dried-oregano"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+    {
+        "id": "fresh-thyme",
+        "ingredient": {
+            "en": "Fresh Thyme",
+            "ar": "زعتر طازج"
+        },
+        "aliases": [
+            "thyme leaves",
+            "fresh thyme"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried thyme",
+                    "ar": "زعتر مجفف"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried thyme for 1 tbsp fresh thyme leaves.",
+                    "ar": "استخدم نحو ملعقة صغيرة زعتر مجفف بدل ملعقة كبيرة أوراق زعتر طازج."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "roasts",
+                    "stews"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Dried thyme is concentrated; add it earlier to dishes with longer cooking times.",
+                    "ar": "الزعتر المجفف أكثر تركيزًا؛ أضفه مبكرًا في الأطباق التي تحتاج وقت طهي أطول."
+                },
+                "id": "dried-thyme"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+
+    {
+        "id": "fresh-rosemary",
+        "ingredient": {
+            "en": "Fresh Rosemary",
+            "ar": "إكليل الجبل الطازج"
+        },
+        "aliases": [
+            "rosemary",
+            "fresh rosemary"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried rosemary",
+                    "ar": "إكليل الجبل المجفف"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried rosemary for 1 tbsp fresh chopped rosemary; crush it first if leaves are coarse.",
+                    "ar": "استخدم نحو ملعقة صغيرة إكليل جبل مجفف بدل ملعقة كبيرة طازج مفروم؛ واسحق الأوراق أولًا إذا كانت خشنة."
+                },
+                "uses": [
+                    "roasts",
+                    "stews",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Dried rosemary is potent and woody; use cautiously and avoid as a garnish replacement.",
+                    "ar": "إكليل الجبل المجفف قوي وخشبي القوام؛ استخدمه بحذر ولا تعتبره بديلًا مناسبًا للتزيين."
+                },
+                "id": "dried-rosemary"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+    {
+        "id": "fresh-parsley",
+        "ingredient": {
+            "en": "Fresh Parsley",
+            "ar": "بقدونس طازج"
+        },
+        "aliases": [
+            "parsley leaves",
+            "fresh parsley"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried parsley",
+                    "ar": "بقدونس مجفف"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried parsley for 1 tbsp fresh chopped parsley in cooked dishes.",
+                    "ar": "استخدم نحو ملعقة صغيرة بقدونس مجفف بدل ملعقة كبيرة طازج مفروم في الأطباق المطهية."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "stews"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Dried parsley loses much of the fresh color and brightness; not ideal as a raw garnish.",
+                    "ar": "يفقد البقدونس المجفف كثيرًا من اللون والنكهة الطازجة؛ ولا يناسب التزيين النيئ."
+                },
+                "id": "dried-parsley"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+    {
+        "id": "fresh-cilantro",
+        "ingredient": {
+            "en": "Fresh Cilantro",
+            "ar": "كزبرة خضراء طازجة"
+        },
+        "aliases": [
+            "fresh coriander leaves",
+            "cilantro leaves",
+            "coriander leaves"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Parsley",
+                    "ar": "بقدونس"
+                },
+                "amount": {
+                    "en": "Use an equal amount for green color and leafy texture in some dishes.",
+                    "ar": "استخدم كمية مساوية للحصول على لون أخضر وقوام ورقي في بعض الأطباق."
+                },
+                "uses": [
+                    "garnish",
+                    "salads",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Parsley does not reproduce cilantro's distinctive flavor; it is only a visual/texture substitute.",
+                    "ar": "لا يكرر البقدونس نكهة الكزبرة المميزة؛ إنه بديل للون والقوام فقط."
+                },
+                "id": "parsley"
+            },
+            {
+                "name": {
+                    "en": "Dried cilantro",
+                    "ar": "كزبرة خضراء مجففة"
+                },
+                "amount": {
+                    "en": "Use sparingly in cooked dishes and adjust to taste; it is not a good fresh garnish replacement.",
+                    "ar": "استخدم كمية قليلة في الأطباق المطهية واضبط حسب الرغبة؛ ولا يناسب التزيين الطازج."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "The flavor is much weaker and different from fresh leaves.",
+                    "ar": "نكهته أضعف ومختلفة كثيرًا عن الأوراق الطازجة."
+                },
+                "id": "dried-cilantro"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "fresh-herbs",
+        "ingredient": {
+            "en": "Fresh Herbs",
+            "ar": "أعشاب طازجة"
+        },
+        "aliases": [
+            "fresh mixed herbs",
+            "chopped fresh herbs"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried herbs",
+                    "ar": "أعشاب مجففة"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp dried herbs for 1 tbsp fresh herbs as a general starting point.",
+                    "ar": "استخدم نحو ملعقة صغيرة أعشاب مجففة بدل ملعقة كبيرة أعشاب طازجة كقاعدة بداية عامة."
+                },
+                "uses": [
+                    "soups",
+                    "stews",
+                    "sauces",
+                    "long_cooking"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "This 3:1 fresh-to-dried guide suits many herbs, but not every herb or recipe. Dried herbs work best in longer cooking; delicate raw herb dishes need fresh herbs.",
+                    "ar": "هذه قاعدة 3 إلى 1 تناسب كثيرًا من الأعشاب، لكنها لا تناسب كل الأعشاب والوصفات. تنجح المجففة أكثر في الطهي الطويل، بينما تحتاج الأطباق النيئة التي تعتمد على الأعشاب الرقيقة إلى الطازج."
+                },
+                "id": "dried-herbs"
+            }
+        ],
+        "sourceIds": [
+            "health-canada-herbs",
+            "mayo-herbs"
+        ]
+    },
+    {
+        "id": "lemongrass",
+        "ingredient": {
+            "en": "Lemongrass",
+            "ar": "حشيشة الليمون"
+        },
+        "aliases": [
+            "lemon grass",
+            "lemongrass stalk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Lemon zest",
+                    "ar": "بشر الليمون"
+                },
+                "amount": {
+                    "en": "Use zest from about 1 lemon in place of 2 lemongrass stalks as a flavor approximation.",
+                    "ar": "استخدم بشر ليمونة تقريبًا بدل ساقين من حشيشة الليمون كتقريب للنكهة."
+                },
+                "uses": [
+                    "soups",
+                    "curries",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Lemon zest gives citrus aroma but does not reproduce lemongrass' herbal flavor or fibrous texture.",
+                    "ar": "يعطي بشر الليمون رائحة حمضية لكنه لا يكرر النكهة العشبية أو القوام الليفي لحشيشة الليمون."
+                },
+                "id": "lemon-zest"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "allspice",
+        "ingredient": {
+            "en": "Allspice",
+            "ar": "بهار حلو"
+        },
+        "aliases": [
+            "ground allspice",
+            "all spice"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cinnamon + ground cloves",
+                    "ar": "قرفة + قرنفل مطحون"
+                },
+                "amount": {
+                    "en": "For 1 tsp allspice, mix 1/2 tsp cinnamon + 1/8 tsp ground cloves.",
+                    "ar": "لملعقة صغيرة بهار حلو، اخلط نصف ملعقة صغيرة قرفة + ثمن ملعقة صغيرة قرنفل مطحون."
+                },
+                "uses": [
+                    "baking",
+                    "desserts",
+                    "stews"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This approximates warmth, not the exact allspice flavor.",
+                    "ar": "هذا الخليط يقارب الدفء العطري لكنه لا يطابق نكهة البهار الحلو تمامًا."
+                },
+                "id": "cinnamon-ground-cloves"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "italian-seasoning",
+        "ingredient": {
+            "en": "Italian Seasoning",
+            "ar": "توابل إيطالية"
+        },
+        "aliases": [
+            "italian seasoning"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Mixed dried herbs",
+                    "ar": "خليط أعشاب مجففة"
+                },
+                "amount": {
+                    "en": "Combine equal parts dried basil, marjoram, oregano, rosemary, sage and thyme; use the amount called for.",
+                    "ar": "اخلط أجزاء متساوية من الريحان والمردقوش والأوريجانو وإكليل الجبل والمريمية والزعتر المجففة، واستخدم الكمية المطلوبة."
+                },
+                "uses": [
+                    "pasta_sauce",
+                    "pizza",
+                    "roasts",
+                    "soups"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "The blend is adjustable; omit any herb that clashes with the recipe.",
+                    "ar": "يمكن تعديل الخليط؛ احذف أي عشب لا يناسب الوصفة."
+                },
+                "id": "mixed-dried-herbs"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "dry-mustard",
+        "ingredient": {
+            "en": "Dry Mustard",
+            "ar": "خردل جاف"
+        },
+        "aliases": [
+            "mustard powder",
+            "ground mustard"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Prepared mustard",
+                    "ar": "خردل جاهز"
+                },
+                "amount": {
+                    "en": "For 1 tsp dry mustard, use about 1 tbsp prepared mustard and reduce recipe liquid by roughly 1 tsp.",
+                    "ar": "بدل ملعقة صغيرة خردل جاف، استخدم نحو ملعقة كبيرة خردل جاهز وقلل سائل الوصفة بنحو ملعقة صغيرة."
+                },
+                "uses": [
+                    "dressings",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Prepared mustard adds liquid, vinegar and sometimes salt; adjust the recipe accordingly.",
+                    "ar": "الخردل الجاهز يضيف سوائل وخلًا وأحيانًا ملحًا؛ عدّل الوصفة وفقًا لذلك."
+                },
+                "id": "prepared-mustard"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "tomato-paste",
+        "ingredient": {
+            "en": "Tomato Paste",
+            "ar": "معجون طماطم"
+        },
+        "aliases": [
+            "tomato puree concentrate"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Tomato sauce, reduced",
+                    "ar": "صلصة طماطم مكثفة"
+                },
+                "amount": {
+                    "en": "Use a larger amount of tomato sauce and simmer until reduced; no universal exact ratio.",
+                    "ar": "استخدم كمية أكبر من صلصة الطماطم واتركها تتكثف على النار؛ لا توجد نسبة ثابتة لكل الوصفات."
+                },
+                "uses": [
+                    "sauces",
+                    "stews",
+                    "soups"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Tomato sauce is more watery and less concentrated, so reduce it before using.",
+                    "ar": "صلصة الطماطم أكثر مائية وأقل تركيزًا، لذلك قللها على النار قبل الاستخدام."
+                },
+                "id": "tomato-sauce-reduced"
+            },
+            {
+                "name": {
+                    "en": "Ketchup",
+                    "ar": "كاتشب"
+                },
+                "amount": {
+                    "en": "Use only in small amounts when the recipe can tolerate added sweetness and vinegar.",
+                    "ar": "استخدمه بكميات صغيرة فقط عندما تتحمل الوصفة إضافة الحلاوة والخل."
+                },
+                "uses": [
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Ketchup is sweet, seasoned and acidic; it is not a direct tomato-paste replacement.",
+                    "ar": "الكاتشب حلو ومتبل وحمضي؛ لذلك ليس بديلًا مباشرًا لمعجون الطماطم."
+                },
+                "id": "ketchup"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+
+    {
+        "id": "canned-tomatoes",
+        "ingredient": {
+            "en": "Canned Tomatoes",
+            "ar": "طماطم معلبة"
+        },
+        "aliases": [
+            "canned chopped tomatoes",
+            "tinned tomatoes",
+            "canned diced tomatoes"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Fresh tomatoes, chopped and simmered",
+                    "ar": "طماطم طازجة مفرومة ومطهوة"
+                },
+                "amount": {
+                    "en": "For 1 cup canned tomatoes, use about 1 1/3 cups chopped fresh tomatoes and simmer until softened.",
+                    "ar": "لكوب طماطم معلبة، استخدم نحو كوب وثلث طماطم طازجة مفرومة واتركها حتى تلين."
+                },
+                "uses": [
+                    "sauces",
+                    "stews",
+                    "soups"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Fresh tomatoes vary in water content and acidity; adjust cooking time and seasoning.",
+                    "ar": "تختلف الطماطم الطازجة في كمية الماء والحموضة؛ اضبط وقت الطهي والتتبيل."
+                },
+                "id": "fresh-tomatoes-chopped-and-simmered"
+            },
+            {
+                "name": {
+                    "en": "Tomato sauce + water",
+                    "ar": "صلصة طماطم + ماء"
+                },
+                "amount": {
+                    "en": "For 1 cup canned tomatoes, combine 1/2 cup tomato sauce + 1/2 cup water.",
+                    "ar": "لكوب طماطم معلبة، اخلط نصف كوب صلصة طماطم + نصف كوب ماء."
+                },
+                "uses": [
+                    "soups",
+                    "sauces",
+                    "stews"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This gives a smoother texture without tomato chunks.",
+                    "ar": "يعطي قوامًا ناعمًا دون قطع الطماطم."
+                },
+                "id": "tomato-sauce-water"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "tomato-puree",
+        "ingredient": {
+            "en": "Tomato Puree",
+            "ar": "بيوريه طماطم"
+        },
+        "aliases": [
+            "tomato purée",
+            "tomato passata"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Tomato paste + water",
+                    "ar": "معجون طماطم + ماء"
+                },
+                "amount": {
+                    "en": "For 1 cup tomato puree, mix 1/2 cup tomato paste with 1/2 cup water.",
+                    "ar": "لكوب بيوريه طماطم، اخلط نصف كوب معجون طماطم مع نصف كوب ماء."
+                },
+                "uses": [
+                    "sauces",
+                    "soups",
+                    "stews"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Stir thoroughly; adjust thickness to match the recipe.",
+                    "ar": "قلّب جيدًا واضبط الكثافة حسب الوصفة."
+                },
+                "id": "tomato-paste-water"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "tomato-juice",
+        "ingredient": {
+            "en": "Tomato Juice",
+            "ar": "عصير طماطم"
+        },
+        "aliases": [
+            "tomato juice"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Tomato sauce + water",
+                    "ar": "صلصة طماطم + ماء"
+                },
+                "amount": {
+                    "en": "For 1 cup tomato juice, mix 1/2 cup tomato sauce + 1/2 cup water; season to taste.",
+                    "ar": "لكوب عصير طماطم، اخلط نصف كوب صلصة طماطم + نصف كوب ماء، ثم تبّل حسب الرغبة."
+                },
+                "uses": [
+                    "soups",
+                    "stews",
+                    "drinks"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Texture may be thicker; add water gradually.",
+                    "ar": "قد يكون القوام أكثر كثافة؛ أضف الماء تدريجيًا."
+                },
+                "id": "tomato-sauce-water"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "ketchup",
+        "ingredient": {
+            "en": "Ketchup",
+            "ar": "كاتشب"
+        },
+        "aliases": [
+            "tomato ketchup"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Tomato sauce + sugar + vinegar",
+                    "ar": "صلصة طماطم + سكر + خل"
+                },
+                "amount": {
+                    "en": "For 1 cup ketchup, a guide combines 1 cup tomato sauce + 1/4 cup sugar + 3 tbsp apple cider vinegar + 1/2 tsp salt + a pinch of ground cloves.",
+                    "ar": "لكوب كاتشب، يذكر أحد الأدلة خلط كوب صلصة طماطم + ربع كوب سكر + 3 ملاعق كبيرة خل تفاح + نصف ملعقة صغيرة ملح + رشة قرنفل مطحون."
+                },
+                "uses": [
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This is a seasoning blend, not an exact commercial ketchup copy; simmer and adjust to taste.",
+                    "ar": "هذا خليط تتبيل وليس نسخة مطابقة للكاتشب التجاري؛ اطهه قليلًا واضبط النكهة."
+                },
+                "id": "tomato-sauce-sugar-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "lemon-juice",
+        "ingredient": {
+            "en": "Lemon Juice",
+            "ar": "عصير ليمون"
+        },
+        "aliases": [
+            "fresh lemon juice"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "White vinegar",
+                    "ar": "خل أبيض"
+                },
+                "amount": {
+                    "en": "For 1 tsp lemon juice, use about 1/2 tsp vinegar as a starting point in recipes where acidity is the main role.",
+                    "ar": "بدل ملعقة صغيرة عصير ليمون، ابدأ بنصف ملعقة صغيرة خل في الوصفات التي يكون فيها الدور الأساسي هو الحموضة."
+                },
+                "uses": [
+                    "dressings",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Vinegar lacks lemon aroma and can taste sharper; use less and adjust.",
+                    "ar": "لا يمتلك الخل رائحة الليمون وقد يكون أشد حدة؛ استخدم كمية أقل واضبط حسب الرغبة."
+                },
+                "id": "white-vinegar"
+            },
+            {
+                "name": {
+                    "en": "Lime juice",
+                    "ar": "عصير ليمون أخضر"
+                },
+                "amount": {
+                    "en": "Use an equal amount in most savory recipes and dressings.",
+                    "ar": "استخدم كمية مساوية في معظم الأطباق المالحة والتتبيلات."
+                },
+                "uses": [
+                    "dressings",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Flavor is slightly different but the acidity is similar.",
+                    "ar": "النكهة مختلفة قليلًا لكن درجة الحموضة متقاربة."
+                },
+                "id": "lime-juice"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "lemon-zest",
+        "ingredient": {
+            "en": "Lemon Zest",
+            "ar": "بشر قشر الليمون"
+        },
+        "aliases": [
+            "grated lemon rind",
+            "lemon rind"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dried lemon peel",
+                    "ar": "قشر ليمون مجفف"
+                },
+                "amount": {
+                    "en": "Use about the same volume as fresh zest as a starting point, then adjust for intensity.",
+                    "ar": "ابدأ بكمية حجمية مساوية تقريبًا لبشر الليمون الطازج، ثم اضبط حسب قوة النكهة."
+                },
+                "uses": [
+                    "baking",
+                    "marinades",
+                    "dressings"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Dried peel can be less bright; rehydrate if the recipe has enough liquid.",
+                    "ar": "قد يكون القشر المجفف أقل انتعاشًا؛ أعد ترطيبه إذا كان في الوصفة سائل كافٍ."
+                },
+                "id": "dried-lemon-peel"
+            },
+            {
+                "name": {
+                    "en": "Lemon extract",
+                    "ar": "خلاصة الليمون"
+                },
+                "amount": {
+                    "en": "Use a very small amount and add gradually; follow the bottle directions.",
+                    "ar": "استخدم كمية صغيرة جدًا وأضفها تدريجيًا، واتبع تعليمات العبوة."
+                },
+                "uses": [
+                    "baking",
+                    "desserts"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Extract is concentrated and does not provide zest texture.",
+                    "ar": "الخلاصة مركزة ولا تعطي قوام بشر القشر."
+                },
+                "id": "lemon-extract"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "white-vinegar",
+        "ingredient": {
+            "en": "White Vinegar",
+            "ar": "خل أبيض"
+        },
+        "aliases": [
+            "distilled white vinegar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Lemon juice",
+                    "ar": "عصير ليمون"
+                },
+                "amount": {
+                    "en": "Use an equal amount in many dressings, quick pickles and sauces.",
+                    "ar": "استخدم كمية مساوية في كثير من التتبيلات والمخللات السريعة والصلصات."
+                },
+                "uses": [
+                    "dressings",
+                    "pickles",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Lemon adds citrus flavor, so the final taste changes.",
+                    "ar": "يضيف الليمون نكهة حمضية عطرية، لذلك سيتغير الطعم النهائي."
+                },
+                "id": "lemon-juice"
+            },
+            {
+                "name": {
+                    "en": "Apple cider vinegar",
+                    "ar": "خل تفاح"
+                },
+                "amount": {
+                    "en": "Use an equal amount in dressings and marinades.",
+                    "ar": "استخدم كمية مساوية في التتبيلات والصلصات المنقوعة."
+                },
+                "uses": [
+                    "dressings",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Apple cider vinegar is fruitier and slightly different in flavor.",
+                    "ar": "خل التفاح أكثر فاكهية ويختلف قليلًا في النكهة."
+                },
+                "id": "apple-cider-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "apple-cider-vinegar",
+        "ingredient": {
+            "en": "Apple Cider Vinegar",
+            "ar": "خل التفاح"
+        },
+        "aliases": [
+            "cider vinegar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "White wine vinegar",
+                    "ar": "خل نبيذ أبيض"
+                },
+                "amount": {
+                    "en": "Use an equal amount in dressings and marinades.",
+                    "ar": "استخدم كمية مساوية في التتبيلات والصلصات المنقوعة."
+                },
+                "uses": [
+                    "dressings",
+                    "marinades",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "The flavor is less fruity but the acidity can work similarly.",
+                    "ar": "النكهة أقل فاكهية لكن الحموضة قد تؤدي دورًا مشابهًا."
+                },
+                "id": "white-wine-vinegar"
+            },
+            {
+                "name": {
+                    "en": "White vinegar",
+                    "ar": "خل أبيض"
+                },
+                "amount": {
+                    "en": "Use slightly less at first, then taste and adjust.",
+                    "ar": "استخدم كمية أقل قليلًا في البداية، ثم تذوق واضبط."
+                },
+                "uses": [
+                    "dressings",
+                    "pickles",
+                    "sauces"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "White vinegar can taste sharper and less fruity.",
+                    "ar": "قد يكون الخل الأبيض أشد حدة وأقل فاكهية."
+                },
+                "id": "white-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+
+    {
+        "id": "red-wine-vinegar",
+        "ingredient": {
+            "en": "Red Wine Vinegar",
+            "ar": "خل نبيذ أحمر"
+        },
+        "aliases": [
+            "red wine vinegar"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "White wine vinegar",
+                    "ar": "خل نبيذ أبيض"
+                },
+                "amount": {
+                    "en": "Use an equal amount in dressings and sauces.",
+                    "ar": "استخدم كمية مساوية في التتبيلات والصلصات."
+                },
+                "uses": [
+                    "dressings",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "The color and flavor are lighter; acidity can be similar.",
+                    "ar": "اللون والنكهة أخف، وقد تكون الحموضة متقاربة."
+                },
+                "id": "white-wine-vinegar"
+            },
+            {
+                "name": {
+                    "en": "Apple cider vinegar",
+                    "ar": "خل تفاح"
+                },
+                "amount": {
+                    "en": "Use an equal amount; expect a fruitier flavor.",
+                    "ar": "استخدم كمية مساوية، مع توقع نكهة فاكهية أكثر."
+                },
+                "uses": [
+                    "dressings",
+                    "marinades"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Suitable in many recipes where exact wine-vinegar flavor is not essential.",
+                    "ar": "يناسب كثيرًا من الوصفات التي لا تتطلب نكهة خل النبيذ تحديدًا."
+                },
+                "id": "apple-cider-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "dry-white-wine",
+        "ingredient": {
+            "en": "Dry White Wine",
+            "ar": "نبيذ أبيض جاف"
+        },
+        "aliases": [
+            "white wine",
+            "dry white wine"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Chicken or vegetable stock",
+                    "ar": "مرق دجاج أو خضروات"
+                },
+                "amount": {
+                    "en": "Replace with an equal amount in savory sauces, risotto and braises.",
+                    "ar": "استبدله بكمية مساوية في الصلصات المالحة والريزوتو والطهي البطيء."
+                },
+                "uses": [
+                    "savory_sauces",
+                    "risotto",
+                    "braises"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Adds savory depth but not wine's acidity or aroma; add a little lemon if appropriate.",
+                    "ar": "يضيف عمقًا مالحًا لكنه لا يعطي حموضة ورائحة النبيذ؛ أضف قليلًا من الليمون إذا ناسب الطبق."
+                },
+                "id": "chicken-or-vegetable-stock"
+            },
+            {
+                "name": {
+                    "en": "Water + vinegar",
+                    "ar": "ماء + خل"
+                },
+                "amount": {
+                    "en": "Use 1 cup water with about 2 tsp vinegar as a starting point when a recipe needs liquid and acidity.",
+                    "ar": "ابدأ بكوب ماء مع نحو ملعقتين صغيرتين خل عندما تحتاج الوصفة إلى سائل وحموضة."
+                },
+                "uses": [
+                    "sauces",
+                    "braises"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Use cautiously; too much vinegar can dominate the dish.",
+                    "ar": "استخدمه بحذر؛ فزيادة الخل قد تطغى على نكهة الطبق."
+                },
+                "id": "water-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "red-wine",
+        "ingredient": {
+            "en": "Red Wine",
+            "ar": "نبيذ أحمر"
+        },
+        "aliases": [
+            "red wine"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Beef or vegetable stock",
+                    "ar": "مرق لحم أو خضروات"
+                },
+                "amount": {
+                    "en": "Use an equal amount in savory stews and sauces.",
+                    "ar": "استخدم كمية مساوية في اليخنات والصلصات المالحة."
+                },
+                "uses": [
+                    "stews",
+                    "braises",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Stock gives body but lacks wine's acidity and complexity; adjust with a little vinegar if suitable.",
+                    "ar": "يعطي المرق قوامًا غنيًا لكنه يفتقر إلى حموضة وتعقيد نكهة النبيذ؛ يمكن ضبطه بقليل من الخل إذا ناسب الوصفة."
+                },
+                "id": "beef-or-vegetable-stock"
+            },
+            {
+                "name": {
+                    "en": "Unsweetened grape juice + vinegar",
+                    "ar": "عصير عنب غير محلى + خل"
+                },
+                "amount": {
+                    "en": "Mix 1 cup grape juice with about 2 tsp vinegar as a starting point.",
+                    "ar": "اخلط كوب عصير عنب غير محلى مع نحو ملعقتين صغيرتين خل كبداية."
+                },
+                "uses": [
+                    "sauces",
+                    "some_braises"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This is sweeter; use only where a slightly sweet sauce is acceptable.",
+                    "ar": "هذا البديل أكثر حلاوة؛ استخدمه فقط عندما تناسب الصلصة نكهة حلوة قليلًا."
+                },
+                "id": "unsweetened-grape-juice-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "coconut-milk",
+        "ingredient": {
+            "en": "Coconut Milk",
+            "ar": "حليب جوز الهند"
+        },
+        "aliases": [
+            "coconut milk"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Homemade coconut milk",
+                    "ar": "حليب جوز هند منزلي"
+                },
+                "amount": {
+                    "en": "Blend 2 cups unsweetened shredded coconut with 2 1/2 cups water; cool, blend well and strain. Yields about 2 cups.",
+                    "ar": "اخلط كوبين جوز هند مبشور غير محلى مع كوبين ونصف ماء؛ اتركه يبرد ثم اخلطه جيدًا وصفّه. ينتج نحو كوبين."
+                },
+                "uses": [
+                    "curries",
+                    "soups",
+                    "desserts"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Thickness and richness vary; it may be less creamy than canned coconut milk.",
+                    "ar": "تختلف الكثافة والغنى؛ وقد يكون أقل كريمية من حليب جوز الهند المعلب."
+                },
+                "id": "homemade-coconut-milk"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "tamarind-juice",
+        "ingredient": {
+            "en": "Tamarind Juice",
+            "ar": "عصير تمر هندي"
+        },
+        "aliases": [
+            "tamarind water",
+            "tamarind liquid"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Ketchup + vinegar",
+                    "ar": "كاتشب + خل"
+                },
+                "amount": {
+                    "en": "A published quick approximation uses 5 parts ketchup to 1 part vinegar; start small and adjust.",
+                    "ar": "أحد التقريبات السريعة المنشورة يستخدم 5 أجزاء كاتشب إلى جزء خل؛ ابدأ بكمية صغيرة واضبط النكهة."
+                },
+                "uses": [
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "This is only a flavor approximation; it is sweeter and does not reproduce tamarind's fruity sourness exactly.",
+                    "ar": "هذا تقريب للنكهة فقط؛ فهو أكثر حلاوة ولا يكرر حموضة التمر الهندي الفاكهية تمامًا."
+                },
+                "id": "ketchup-vinegar"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "parmesan",
+        "ingredient": {
+            "en": "Parmesan",
+            "ar": "جبن بارميزان"
+        },
+        "aliases": [
+            "parmesan cheese",
+            "parmigiano reggiano"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Grana Padano",
+                    "ar": "جبن جرانا بادانو"
+                },
+                "amount": {
+                    "en": "Use an equal amount, finely grated.",
+                    "ar": "استخدم كمية مساوية مبشورة ناعمًا."
+                },
+                "uses": [
+                    "pasta",
+                    "risotto",
+                    "salads"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Milder and often less salty than Parmesan.",
+                    "ar": "أخف نكهة وغالبًا أقل ملوحة من البارميزان."
+                },
+                "id": "grana-padano"
+            },
+            {
+                "name": {
+                    "en": "Pecorino Romano",
+                    "ar": "جبن بيكورينو رومانو"
+                },
+                "amount": {
+                    "en": "Use a little less at first because it is usually saltier and sharper.",
+                    "ar": "ابدأ بكمية أقل قليلًا لأنه غالبًا أكثر ملوحة وحدّة."
+                },
+                "uses": [
+                    "pasta",
+                    "risotto"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Strong flavor and higher saltiness can change the dish.",
+                    "ar": "نكهته القوية وملوحته الأعلى قد تغيران طعم الطبق."
+                },
+                "id": "pecorino-romano"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "romano-cheese",
+        "ingredient": {
+            "en": "Romano Cheese",
+            "ar": "جبن رومانو"
+        },
+        "aliases": [
+            "pecorino romano",
+            "romano"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Parmesan",
+                    "ar": "جبن بارميزان"
+                },
+                "amount": {
+                    "en": "Use an equal amount, then adjust salt to taste.",
+                    "ar": "استخدم كمية مساوية، ثم اضبط الملح حسب الرغبة."
+                },
+                "uses": [
+                    "pasta",
+                    "salads",
+                    "toppings"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Parmesan is generally milder and may be less salty.",
+                    "ar": "البارميزان غالبًا أخف نكهة وقد يكون أقل ملوحة."
+                },
+                "id": "parmesan"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "mascarpone",
+        "ingredient": {
+            "en": "Mascarpone",
+            "ar": "جبن ماسكاربوني"
+        },
+        "aliases": [
+            "mascarpone cheese"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cream cheese + heavy cream",
+                    "ar": "جبن كريمي + كريمة كثيفة"
+                },
+                "amount": {
+                    "en": "For about 1 cup, blend 3/4 cup cream cheese with 3 tbsp heavy cream; adjust until smooth.",
+                    "ar": "لتحضير نحو كوب، اخلط ¾ كوب جبن كريمي مع 3 ملاعق كبيرة كريمة كثيفة حتى يصبح ناعمًا."
+                },
+                "uses": [
+                    "desserts",
+                    "tiramisu_style_desserts"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Cream cheese is tangier and firmer; this is an approximation, not an exact mascarpone replacement.",
+                    "ar": "الجبن الكريمي أكثر حموضة وصلابة؛ هذا تقريب وليس بديلًا مطابقًا للماسكاربوني."
+                },
+                "id": "cream-cheese-heavy-cream"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "ricotta",
+        "ingredient": {
+            "en": "Ricotta",
+            "ar": "جبن ريكوتا"
+        },
+        "aliases": [
+            "ricotta cheese"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Cottage cheese, blended",
+                    "ar": "جبن قريش مخفوق"
+                },
+                "amount": {
+                    "en": "Drain cottage cheese and blend until smooth; use an equal amount as a starting point.",
+                    "ar": "صفِّ الجبن القريش واخلطه حتى يصبح ناعمًا؛ ابدأ بكمية مساوية."
+                },
+                "uses": [
+                    "lasagna",
+                    "pasta_fillings",
+                    "baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Texture and salt vary by product; choose an unsalted or low-salt version when possible.",
+                    "ar": "يختلف القوام والملح حسب المنتج؛ اختر نوعًا غير مملح أو قليل الملح إن أمكن."
+                },
+                "id": "cottage-cheese-blended"
+            },
+            {
+                "name": {
+                    "en": "Cream cheese, softened",
+                    "ar": "جبن كريمي طري"
+                },
+                "amount": {
+                    "en": "Use a smaller amount or loosen with milk for fillings that can be richer.",
+                    "ar": "استخدم كمية أقل أو خففه بالحليب في الحشوات التي يناسبها قوام أغنى."
+                },
+                "uses": [
+                    "fillings",
+                    "baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Cream cheese is richer and tangier than ricotta.",
+                    "ar": "الجبن الكريمي أغنى وأكثر حموضة من الريكوتا."
+                },
+                "id": "cream-cheese-softened"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+
+    {
+        "id": "cottage-cheese",
+        "ingredient": {
+            "en": "Cottage Cheese",
+            "ar": "جبن قريش"
+        },
+        "aliases": [
+            "cottage cheese"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Ricotta",
+                    "ar": "جبن ريكوتا"
+                },
+                "amount": {
+                    "en": "Use an equal amount in pasta fillings, baking and savory dishes.",
+                    "ar": "استخدم كمية مساوية في حشوات المكرونة والمخبوزات والأطباق المالحة."
+                },
+                "uses": [
+                    "pasta_fillings",
+                    "baking",
+                    "savory_dishes"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Ricotta is usually smoother and may be less salty.",
+                    "ar": "الريكوتا غالبًا أنعم وقد تكون أقل ملوحة."
+                },
+                "id": "ricotta"
+            },
+            {
+                "name": {
+                    "en": "Greek yogurt, strained",
+                    "ar": "زبادي يوناني مصفّى"
+                },
+                "amount": {
+                    "en": "Use in dips and some fillings where a tangier flavor is acceptable.",
+                    "ar": "استخدمه في الصلصات وبعض الحشوات عندما تكون النكهة الأكثر حموضة مناسبة."
+                },
+                "uses": [
+                    "dips",
+                    "some_fillings"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "It is tangier and wetter/less rich depending on the yogurt.",
+                    "ar": "هو أكثر حموضة وقد يكون أكثر رطوبة وأقل غنى حسب نوع الزبادي."
+                },
+                "id": "greek-yogurt-strained"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "bamboo-shoots",
+        "ingredient": {
+            "en": "Bamboo Shoots",
+            "ar": "براعم الخيزران"
+        },
+        "aliases": [
+            "bamboo shoot",
+            "bamboo shoots"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Asparagus",
+                    "ar": "هليون"
+                },
+                "amount": {
+                    "en": "Use an equal amount in stir-fries and cooked dishes; cut into similar-sized pieces.",
+                    "ar": "استخدم كمية مساوية في القلي السريع والأطباق المطهية، وقطّعه إلى أحجام متقاربة."
+                },
+                "uses": [
+                    "stir_fry",
+                    "cooked_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Asparagus has a different flavor and softer texture; it is a textural substitute, not an exact flavor match.",
+                    "ar": "للهليون نكهة مختلفة وقوام أطرى؛ هو بديل للقوام وليس مطابقًا للنكهة."
+                },
+                "id": "asparagus"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "chayote",
+        "ingredient": {
+            "en": "Chayote",
+            "ar": "شايوت"
+        },
+        "aliases": [
+            "chayote squash"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Zucchini",
+                    "ar": "كوسة"
+                },
+                "amount": {
+                    "en": "Use an equal amount in cooked dishes; reduce cooking time if the zucchini softens quickly.",
+                    "ar": "استخدم كمية مساوية في الأطباق المطهية؛ وقلل وقت الطهي إذا كانت الكوسة تلين بسرعة."
+                },
+                "uses": [
+                    "stews",
+                    "sauteing",
+                    "baking"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Zucchini is softer and has more moisture.",
+                    "ar": "الكوسة أطرى وتحتوي على رطوبة أكثر."
+                },
+                "id": "zucchini"
+            },
+            {
+                "name": {
+                    "en": "Yellow summer squash",
+                    "ar": "قرع صيفي أصفر"
+                },
+                "amount": {
+                    "en": "Use an equal amount in soups, stews and sautés.",
+                    "ar": "استخدم كمية مساوية في الشوربات واليخنات والتشويح."
+                },
+                "uses": [
+                    "soups",
+                    "stews",
+                    "sauteing"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Texture and flavor are similar enough for many cooked uses, but not identical.",
+                    "ar": "القوام والنكهة متقاربان بما يكفي لكثير من الاستخدامات المطهية، لكنهما غير متطابقين."
+                },
+                "id": "yellow-summer-squash"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "quinoa",
+        "ingredient": {
+            "en": "Quinoa",
+            "ar": "كينوا"
+        },
+        "aliases": [
+            "quinoa"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Millet",
+                    "ar": "دخن"
+                },
+                "amount": {
+                    "en": "Use an equal dry volume as a starting point, adjusting liquid and cooking time according to the package.",
+                    "ar": "ابدأ بحجم جاف مساوٍ، واضبط السائل ووقت الطهي وفقًا لتعليمات العبوة."
+                },
+                "uses": [
+                    "grain_bowls",
+                    "side_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Millet has a different texture and cooking behavior.",
+                    "ar": "للدخن قوام وطريقة طهي مختلفان."
+                },
+                "id": "millet"
+            },
+            {
+                "name": {
+                    "en": "Bulgur",
+                    "ar": "برغل"
+                },
+                "amount": {
+                    "en": "Use in grain salads and side dishes; follow bulgur's own soaking or cooking directions.",
+                    "ar": "استخدمه في سلطات الحبوب والأطباق الجانبية، واتبع تعليمات نقع أو طهي البرغل."
+                },
+                "uses": [
+                    "salads",
+                    "side_dishes"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Bulgur contains wheat and is not gluten-free; it does not work in every quinoa recipe.",
+                    "ar": "يحتوي البرغل على القمح وليس خاليًا من الغلوتين؛ ولا يناسب كل وصفات الكينوا."
+                },
+                "id": "bulgur"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "vanilla-bean",
+        "ingredient": {
+            "en": "Vanilla Bean",
+            "ar": "عود فانيليا"
+        },
+        "aliases": [
+            "vanilla pod",
+            "vanilla bean"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Vanilla extract",
+                    "ar": "خلاصة الفانيليا"
+                },
+                "amount": {
+                    "en": "Use about 1 tsp vanilla extract for 1 inch of vanilla bean.",
+                    "ar": "استخدم نحو ملعقة صغيرة خلاصة فانيليا بدل بوصة واحدة من عود الفانيليا."
+                },
+                "uses": [
+                    "desserts",
+                    "baking",
+                    "custards"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Extract gives flavor but not the tiny vanilla seeds or visual appearance.",
+                    "ar": "تعطي الخلاصة النكهة لكنها لا توفر حبيبات الفانيليا أو شكلها المرئي."
+                },
+                "id": "vanilla-extract"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "vanilla-extract",
+        "ingredient": {
+            "en": "Vanilla Extract",
+            "ar": "خلاصة الفانيليا"
+        },
+        "aliases": [
+            "vanilla essence",
+            "vanilla extract"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Vanilla bean",
+                    "ar": "عود فانيليا"
+                },
+                "amount": {
+                    "en": "Use the seeds scraped from about 1 inch of vanilla bean for roughly 1 tsp extract.",
+                    "ar": "استخدم البذور المستخرجة من نحو بوصة واحدة من عود الفانيليا بدل ملعقة صغيرة خلاصة."
+                },
+                "uses": [
+                    "desserts",
+                    "baking",
+                    "custards"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Vanilla bean is usually more aromatic and adds visible seeds; strength varies.",
+                    "ar": "غالبًا ما يكون عود الفانيليا أكثر عطرية ويضيف حبيبات مرئية؛ وتختلف قوة النكهة."
+                },
+                "id": "vanilla-bean"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "limes",
+        "ingredient": {
+            "en": "Limes",
+            "ar": "ليمون أخضر"
+        },
+        "aliases": [
+            "lime",
+            "lime juice"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Lemons",
+                    "ar": "ليمون أصفر"
+                },
+                "amount": {
+                    "en": "Use an equal amount of lemon juice or zest in most savory dishes and drinks.",
+                    "ar": "استخدم كمية مساوية من عصير أو بشر الليمون الأصفر في معظم الأطباق المالحة والمشروبات."
+                },
+                "uses": [
+                    "dressings",
+                    "drinks",
+                    "marinades",
+                    "sauces"
+                ],
+                "confidence": "high",
+                "note": {
+                    "en": "Lemon is less floral and has a different aroma, but similar acidity.",
+                    "ar": "الليمون الأصفر أقل عطرية وله رائحة مختلفة، لكن حموضته متقاربة."
+                },
+                "id": "lemons"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    },
+    {
+        "id": "rice-wine",
+        "ingredient": {
+            "en": "Rice Wine",
+            "ar": "نبيذ الأرز"
+        },
+        "aliases": [
+            "rice wine"
+        ],
+        "alternatives": [
+            {
+                "name": {
+                    "en": "Dry sherry",
+                    "ar": "شيري جاف"
+                },
+                "amount": {
+                    "en": "Use an equal amount in cooked savory recipes that call for rice wine.",
+                    "ar": "استخدم كمية مساوية في الوصفات المالحة المطهية التي تطلب نبيذ الأرز."
+                },
+                "uses": [
+                    "stir_fry",
+                    "sauces",
+                    "marinades"
+                ],
+                "confidence": "conditional",
+                "note": {
+                    "en": "Flavor differs; avoid sweet sherry unless the recipe can tolerate added sweetness.",
+                    "ar": "تختلف النكهة؛ تجنب الشيري الحلو إلا إذا كانت الوصفة تتحمل إضافة الحلاوة."
+                },
+                "id": "dry-sherry"
+            }
+        ],
+        "sourceIds": [
+            "almanac"
+        ]
+    }
+  ],
+  "sources": {
+    "texas-am": {
+      "name": "Texas A&M AgriLife Extension — Quick Ingredient Substitutions",
+      "url": "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Quick-Ingredient-Subs.pdf"
+    },
+    "health-canada-herbs": {
+      "name": "Health Canada — Best uses for fresh and dried herbs",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/cooking-skills/best-uses-fresh-dried-herbs.html"
+    },
+    "mayo-herbs": {
+      "name": "Mayo Clinic — Guide to herbs and spices",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/spices/art-20546798"
+    },
+    "almanac": {
+      "name": "The Old Farmer's Almanac — Ingredient Substitutions Guide",
+      "url": "https://www.almanac.com/content/common-ingredient-substitutions"
+    },
+    "mccormick": {
+      "name": "McCormick — Cooking and ingredient substitution FAQ",
+      "url": "https://www.mccormick.com/pages/faq"
+    }
+  }
+}

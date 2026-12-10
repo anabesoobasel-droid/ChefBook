@@ -1,4 +1,3 @@
-
 .home-page {
   width: 100%;
   overflow: hidden;
@@ -257,16 +256,13 @@
    INGREDIENT SEARCH SECTION
 ===================================== */
 
-/* Outer Home section */
 .home-page > .ingredient-section {
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 85px 7%;
-  background: var(--color-beige);
 }
 
-/* Section heading */
 .ingredient-heading {
   max-width: 650px;
   margin: 0 auto 35px;
@@ -288,7 +284,6 @@
   line-height: 1.9;
 }
 
-/* Card containing IngredientInput */
 .ingredient-search-card {
   width: 100%;
   max-width: 950px;
@@ -300,9 +295,6 @@
   box-shadow: var(--shadow-card);
 }
 
-/* Reset the inner IngredientInput section.
-   This prevents the outer Home section styling
-   from being repeated inside the search card. */
 .ingredient-search-card .ingredient-section {
   width: 100%;
   max-width: 850px;
@@ -311,7 +303,6 @@
   background: transparent;
 }
 
-/* Ingredient input wrapper */
 .ingredient-search-card .ingredient-input-wrapper {
   background: var(--color-background);
   border-color: var(--color-border);
@@ -345,6 +336,7 @@
 }
 
 /* Pantry */
+
 .ingredient-search-card .pantry-box {
   background: var(--color-background);
   border-color: var(--color-border);
@@ -724,5 +716,173 @@
 
   .ingredient-search-card {
     padding: 17px 13px;
+  }
+}
+
+/* =====================================
+   ARABIC RTL - HOME PAGE
+===================================== */
+
+:root[dir='rtl'] .home-page {
+  direction: rtl;
+}
+
+/* Hero content */
+
+:root[dir='rtl'] .hero-content {
+  text-align: right;
+}
+
+:root[dir='rtl'] .hero-eyebrow,
+:root[dir='rtl'] .section-eyebrow {
+  letter-spacing: 0;
+}
+
+:root[dir='rtl'] .hero-content h1 {
+  letter-spacing: 0;
+}
+
+:root[dir='rtl'] .hero-content h1 span,
+:root[dir='rtl'] .discover-content h2 span {
+  font-style: normal;
+}
+
+:root[dir='rtl'] .hero-description {
+  text-align: right;
+}
+
+:root[dir='rtl'] .hero-actions,
+:root[dir='rtl'] .hero-note {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .hero-note {
+  letter-spacing: 0;
+}
+
+/* Hero image elements */
+
+:root[dir='rtl'] .hero-visual {
+  padding: 15px 0 20px 12px;
+}
+
+:root[dir='rtl'] .hero-image-label {
+  left: auto;
+  right: 24px;
+  direction: rtl;
+}
+
+:root[dir='rtl'] .hero-image-label div,
+:root[dir='rtl'] .hero-floating-card div {
+  text-align: right;
+}
+
+:root[dir='rtl'] .hero-floating-card {
+  right: auto;
+  left: -28px;
+  direction: rtl;
+}
+
+:root[dir='rtl'] .hero-decoration-one {
+  right: auto;
+  left: -22px;
+}
+
+:root[dir='rtl'] .hero-decoration-two {
+  left: auto;
+  right: -22px;
+}
+
+/* Ingredient section */
+
+:root[dir='rtl'] .ingredient-heading {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .ingredient-search-card {
+  direction: rtl;
+}
+
+/* How it works */
+
+:root[dir='rtl'] .how-heading {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .how-heading > div {
+  text-align: right;
+}
+
+:root[dir='rtl'] .how-heading > p {
+  text-align: right;
+}
+
+:root[dir='rtl'] .step-card {
+  direction: rtl;
+  text-align: right;
+}
+
+:root[dir='rtl'] .step-card p {
+  max-width: 100%;
+}
+
+:root[dir='rtl'] .step-bottom-line {
+  left: auto;
+  right: 0;
+}
+
+/* Discover section */
+
+:root[dir='rtl'] .discover-section {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .discover-content {
+  direction: rtl;
+  text-align: right;
+}
+
+:root[dir='rtl'] .discover-content p {
+  max-width: 100%;
+  text-align: right;
+}
+
+:root[dir='rtl'] .discover-link {
+  direction: rtl;
+}
+
+/* =====================================
+   ARABIC RTL - RESPONSIVE ADJUSTMENTS
+===================================== */
+
+@media (max-width: 950px) {
+  :root[dir='rtl'] .hero-floating-card {
+    left: -10px;
+    right: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  :root[dir='rtl'] .hero-visual {
+    padding: 15px 0 20px 12px;
+  }
+
+  :root[dir='rtl'] .hero-floating-card {
+    left: 0;
+    right: auto;
+  }
+
+  :root[dir='rtl'] .how-heading {
+    text-align: right;
+  }
+
+  :root[dir='rtl'] .step-card {
+    text-align: right;
+  }
+}
+
+@media (max-width: 420px) {
+  :root[dir='rtl'] .hero-actions {
+    align-items: stretch;
   }
 }

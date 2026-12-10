@@ -1,9 +1,8 @@
-
 /* =========================================
    CHEFBOOK — INGREDIENT INPUT
-   ========================================= */
+========================================= */
 
-/* Main component: scoped to avoid Home section conflict */
+/* Main component */
 
 .ingredient-search-card > .ingredient-section {
   width: 100%;
@@ -13,7 +12,7 @@
 
 /* =========================================
    INPUT AREA
-   ========================================= */
+========================================= */
 
 .ingredient-search-box {
   width: 100%;
@@ -31,6 +30,12 @@
   border: 1px solid #dedfd7;
   border-radius: 13px;
   box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ingredient-input-wrapper:focus-within {
+  border-color: #9aaf8b;
+  box-shadow: 0 0 0 3px rgba(113, 139, 101, 0.11);
 }
 
 .ingredient-search-icon {
@@ -87,7 +92,7 @@
 
 /* =========================================
    ERROR
-   ========================================= */
+========================================= */
 
 .ingredient-error {
   margin: 9px 4px 0;
@@ -97,7 +102,7 @@
 
 /* =========================================
    PANTRY BOX
-   ========================================= */
+========================================= */
 
 .pantry-box {
   width: 100%;
@@ -130,6 +135,48 @@
   font-size: 19px;
 }
 
+.pantry-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+/* Browse Ingredients Button */
+
+.browse-ingredients-btn {
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #dce5d5;
+  border-radius: 8px;
+  background: #f2f5ee;
+  color: #344e41;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.browse-ingredients-btn:hover {
+  border-color: #718b65;
+  background: #e6eddf;
+  color: #344e41;
+  transform: translateY(-1px);
+}
+
+.browse-ingredients-btn:focus-visible {
+  outline: 3px solid rgba(113, 139, 101, 0.25);
+  outline-offset: 2px;
+}
+
+/* Clear Button */
+
 .clear-ingredients-btn {
   flex-shrink: 0;
   padding: 5px 9px;
@@ -146,7 +193,7 @@
 
 /* =========================================
    INGREDIENTS LIST
-   ========================================= */
+========================================= */
 
 .pantry-content {
   width: 100%;
@@ -195,7 +242,7 @@
 
 /* =========================================
    FIND RECIPES
-   ========================================= */
+========================================= */
 
 .find-recipes-btn,
 .compact-search-submit {
@@ -236,7 +283,7 @@
 
 /* =========================================
    COMPACT VARIANT
-   ========================================= */
+========================================= */
 
 .ingredient-compact {
   width: 100%;
@@ -244,8 +291,695 @@
 }
 
 /* =========================================
+   INGREDIENT BROWSER MODAL
+========================================= */
+
+.ingredient-browser-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 36, 29, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: ingredientOverlayIn 0.2s ease;
+}
+
+.ingredient-browser-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e7e6df;
+  border-radius: 19px;
+  box-shadow: 0 24px 75px rgba(0, 0, 0, 0.2);
+  animation: ingredientModalIn 0.25s ease;
+}
+
+/* Modal Header */
+
+.ingredient-browser-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 25px 19px;
+  border-bottom: 1px solid #eeeee8;
+}
+
+.ingredient-browser-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.ingredient-browser-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #edf2e8;
+  color: #718b65;
+  font-size: 21px;
+}
+
+.ingredient-browser-heading h3 {
+  margin: 0 0 5px;
+  color: #344e41;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ingredient-browser-heading p {
+  margin: 0;
+  color: #92968b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ingredient-browser-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #777d72;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ingredient-browser-close:hover {
+  background: #f2f3ee;
+  color: #344e41;
+}
+
+/* Modal Search */
+
+.ingredient-browser-search {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 24px 12px;
+  padding: 0 13px;
+  border: 1px solid #e1e4dc;
+  border-radius: 10px;
+  background: #fafbf8;
+  color: #718b65;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ingredient-browser-search:focus-within {
+  border-color: #9aaf8b;
+  box-shadow: 0 0 0 3px rgba(113, 139, 101, 0.11);
+}
+
+.ingredient-browser-search input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344e41;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ingredient-browser-search input::placeholder {
+  color: #a0a398;
+}
+
+.ingredient-browser-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.ingredient-browser-clear-search {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #8c9186;
+  cursor: pointer;
+}
+
+.ingredient-browser-clear-search:hover {
+  background: #e9ede4;
+  color: #344e41;
+}
+
+/* Results Summary */
+
+.ingredient-browser-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 25px 12px;
+  color: #91968a;
+  font-size: 11px;
+}
+
+.ingredient-selected-count {
+  color: #718b65;
+  font-weight: 700;
+}
+
+/* Available Ingredients List */
+
+.ingredient-browser-list {
+  min-height: 180px;
+  max-height: 390px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 9px;
+  overflow-y: auto;
+  padding: 3px 24px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #bdcbb2 transparent;
+}
+
+.ingredient-browser-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ingredient-browser-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ingredient-browser-list::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #bdcbb2;
+}
+
+/* Ingredient Option */
+
+.ingredient-browser-option {
+  min-width: 0;
+  min-height: 43px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e9ebe4;
+  border-radius: 9px;
+  background: #fff;
+  color: #4c5849;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ingredient-browser-option:hover {
+  border-color: #b8c8aa;
+  background: #f7f9f4;
+}
+
+.ingredient-browser-option.is-selected {
+  border-color: #9aaf8b;
+  background: #edf2e8;
+  color: #344e41;
+}
+
+.ingredient-browser-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ingredient-option-check {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #cbd2c4;
+  border-radius: 5px;
+  background: #fff;
+  color: #fff;
+  transition: all 0.18s ease;
+}
+
+.ingredient-browser-option.is-selected .ingredient-option-check {
+  border-color: #718b65;
+  background: #718b65;
+}
+
+.ingredient-browser-option:focus-within {
+  outline: 3px solid rgba(113, 139, 101, 0.2);
+  outline-offset: 2px;
+}
+
+.ingredient-option-name {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+/* Loading / Empty / Error States */
+
+.ingredient-browser-state {
+  grid-column: 1 / -1;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 25px;
+  color: #91968a;
+  text-align: center;
+}
+
+.ingredient-browser-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.ingredient-browser-state span {
+  font-size: 12px;
+}
+
+.ingredient-loading-icon {
+  color: #718b65;
+  animation: ingredientSpin 2.6s linear infinite !important;
+}
+
+.ingredient-browser-error {
+  max-width: 350px;
+  color: #c45b5b;
+  line-height: 1.6;
+}
+
+.ingredient-browser-retry {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #718b65;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ingredient-browser-retry:hover {
+  background: #344e41;
+}
+
+/* Modal Footer */
+
+.ingredient-browser-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 17px 24px;
+  border-top: 1px solid #eeeee8;
+  background: #fdfdfa;
+}
+
+.ingredient-browser-cancel,
+.ingredient-browser-add {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ingredient-browser-cancel {
+  border: 1px solid #e3e5dd;
+  background: #fff;
+  color: #687164;
+}
+
+.ingredient-browser-cancel:hover {
+  border-color: #cbd4c3;
+  background: #f5f7f2;
+  color: #344e41;
+}
+
+.ingredient-browser-add {
+  border: 1px solid #718b65;
+  background: #718b65;
+  color: #fff;
+}
+
+.ingredient-browser-add:hover:not(:disabled) {
+  border-color: #344e41;
+  background: #344e41;
+}
+
+.ingredient-browser-add:disabled {
+  border-color: #d0d5ca;
+  background: #d0d5ca;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+/* Modal Animations */
+
+@keyframes ingredientOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ingredientModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ingredientSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+:root[data-theme="dark"] .ingredient-input-wrapper {
+  background: #242b23;
+  border-color: #3b4539;
+}
+
+:root[data-theme="dark"] .ingredient-input-wrapper:focus-within {
+  border-color: #8fa97c;
+  box-shadow: 0 0 0 3px rgba(169, 189, 145, 0.12);
+}
+
+:root[data-theme="dark"] .ingredient-search-icon {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-input {
+  color: #f5f3ea !important;
+  caret-color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-input::placeholder {
+  color: #bfc8b8 !important;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .ingredient-search-btn {
+  background: #a9bd91;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .ingredient-search-btn:hover {
+  background: #c0d2a9;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .pantry-box {
+  background: #242b23;
+  border-color: #3b4539;
+}
+
+:root[data-theme="dark"] .pantry-title {
+  color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .pantry-title i {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .browse-ingredients-btn {
+  border-color: #52634b;
+  background: #30382d;
+  color: #dce8d1;
+}
+
+:root[data-theme="dark"] .browse-ingredients-btn:hover {
+  border-color: #a9bd91;
+  background: #3b4836;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .clear-ingredients-btn {
+  color: #f08c8c;
+}
+
+:root[data-theme="dark"] .clear-ingredients-btn:hover {
+  color: #ffaaaa;
+}
+
+:root[data-theme="dark"] .empty-pantry {
+  color: #aeb7a7;
+}
+
+:root[data-theme="dark"] .ingredient-tag {
+  background: #30382d;
+  color: #e2eadc;
+}
+
+:root[data-theme="dark"] .ingredient-remove-btn {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .find-recipes-btn,
+:root[data-theme="dark"] .compact-search-submit {
+  background: #a9bd91;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .find-recipes-btn:hover:not(:disabled),
+:root[data-theme="dark"] .compact-search-submit:hover:not(:disabled) {
+  background: #c0d2a9;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .find-recipes-btn:disabled,
+:root[data-theme="dark"] .compact-search-submit:disabled {
+  background: #4a5545;
+  color: #aeb7a7;
+}
+
+/* Dark Modal */
+
+:root[data-theme="dark"] .ingredient-browser-modal {
+  background: #242b23;
+  border-color: #3b4539;
+  box-shadow: 0 24px 75px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .ingredient-browser-header {
+  border-bottom-color: #3b4539;
+}
+
+:root[data-theme="dark"] .ingredient-browser-icon {
+  background: #30382d;
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-browser-heading h3 {
+  color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-browser-heading p {
+  color: #b4bdae;
+}
+
+:root[data-theme="dark"] .ingredient-browser-close {
+  color: #bfc8b8;
+}
+
+:root[data-theme="dark"] .ingredient-browser-close:hover {
+  background: #30382d;
+  color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-browser-search {
+  border-color: #3b4539;
+  background: #171a16;
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-browser-search:focus-within {
+  border-color: #8fa97c;
+  box-shadow: 0 0 0 3px rgba(169, 189, 145, 0.12);
+}
+
+:root[data-theme="dark"] .ingredient-browser-search input {
+  color: #f5f3ea;
+  caret-color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-browser-search input::placeholder {
+  color: #aeb7a7;
+}
+
+:root[data-theme="dark"] .ingredient-browser-clear-search {
+  color: #bfc8b8;
+}
+
+:root[data-theme="dark"] .ingredient-browser-clear-search:hover {
+  background: #30382d;
+  color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-browser-summary {
+  color: #aeb7a7;
+}
+
+:root[data-theme="dark"] .ingredient-selected-count {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-browser-list {
+  scrollbar-color: #52634b transparent;
+}
+
+:root[data-theme="dark"] .ingredient-browser-list::-webkit-scrollbar-thumb {
+  background: #52634b;
+}
+
+:root[data-theme="dark"] .ingredient-browser-option {
+  border-color: #3b4539;
+  background: #30382d;
+  color: #e2eadc;
+}
+
+:root[data-theme="dark"] .ingredient-browser-option:hover {
+  border-color: #718b65;
+  background: #394434;
+}
+
+:root[data-theme="dark"] .ingredient-browser-option.is-selected {
+  border-color: #8fa97c;
+  background: #394834;
+  color: #f5f3ea;
+}
+
+:root[data-theme="dark"] .ingredient-option-check {
+  border-color: #65735d;
+  background: #242b23;
+}
+
+:root[data-theme="dark"] .ingredient-browser-option.is-selected .ingredient-option-check {
+  border-color: #a9bd91;
+  background: #a9bd91;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .ingredient-browser-option:focus-within {
+  outline-color: rgba(169, 189, 145, 0.25);
+}
+
+:root[data-theme="dark"] .ingredient-browser-state {
+  color: #b4bdae;
+}
+
+:root[data-theme="dark"] .ingredient-loading-icon {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-browser-error {
+  color: #f08c8c;
+}
+
+:root[data-theme="dark"] .ingredient-browser-retry {
+  background: #a9bd91;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .ingredient-browser-retry:hover {
+  background: #c0d2a9;
+}
+
+:root[data-theme="dark"] .ingredient-browser-footer {
+  border-top-color: #3b4539;
+  background: #20261f;
+}
+
+:root[data-theme="dark"] .ingredient-browser-cancel {
+  border-color: #465142;
+  background: #30382d;
+  color: #dce5d4;
+}
+
+:root[data-theme="dark"] .ingredient-browser-cancel:hover {
+  border-color: #718b65;
+  background: #394434;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .ingredient-browser-add {
+  border-color: #a9bd91;
+  background: #a9bd91;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .ingredient-browser-add:hover:not(:disabled) {
+  border-color: #c0d2a9;
+  background: #c0d2a9;
+  color: #171a16;
+}
+
+:root[data-theme="dark"] .ingredient-browser-add:disabled {
+  border-color: #4a5545;
+  background: #4a5545;
+  color: #aeb7a7;
+}
+
+/* =========================================
    RESPONSIVE
-   ========================================= */
+========================================= */
 
 @media (max-width: 576px) {
   .ingredient-input-wrapper {
@@ -266,6 +1000,16 @@
     padding: 17px;
   }
 
+  .pantry-header {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+
+  .pantry-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .pantry-title {
     font-size: 15px;
   }
@@ -273,16 +1017,824 @@
   .empty-pantry {
     padding: 15px 5px;
   }
+
+  .ingredient-browser-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .ingredient-browser-modal {
+    max-height: calc(100vh - 24px);
+    border-radius: 15px;
+  }
+
+  .ingredient-browser-header {
+    padding: 17px 16px 14px;
+  }
+
+  .ingredient-browser-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .ingredient-browser-heading h3 {
+    font-size: 16px;
+  }
+
+  .ingredient-browser-heading p {
+    font-size: 10px;
+  }
+
+  .ingredient-browser-search {
+    margin: 14px 16px 10px;
+  }
+
+  .ingredient-browser-summary {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .ingredient-browser-list {
+    grid-template-columns: 1fr;
+    max-height: 42vh;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .ingredient-browser-footer {
+    padding: 13px 16px;
+  }
+
+  .ingredient-browser-cancel,
+  .ingredient-browser-add {
+    min-height: 39px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
 }
 
-/* Dark Mode - Ingredient Input Text */
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-browser-overlay,
+  .ingredient-browser-modal {
+    animation: none;
+  }
 
-:root[data-theme='dark'] .ingredient-input {
-  color: #ffffff !important;
-  caret-color: #ffffff;
+  .ingredient-loading-icon {
+    animation: ingredientSpin 2.6s linear infinite !important;
+  }
 }
 
-:root[data-theme='dark'] .ingredient-input::placeholder {
-  color: #bfc8b8 !important;
-  opacity: 1;
+/* =========================================
+   INGREDIENT VERIFICATION PROGRESS
+========================================= */
+
+.ingredient-browser-progress {
+  padding: 0 25px 15px;
+}
+
+.ingredient-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #7f8878;
+  font-size: 11px;
+}
+
+.ingredient-progress-info strong {
+  color: #718b65;
+  font-variant-numeric: tabular-nums;
+}
+
+.ingredient-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf1e8;
+}
+
+.ingredient-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #718b65;
+  transition: width 0.25s ease;
+}
+
+/* Failed requests warning */
+
+.ingredient-browser-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 24px 12px;
+  padding: 10px 12px;
+  border: 1px solid #eadbb6;
+  border-radius: 9px;
+  background: #fbf6e9;
+  color: #896c32;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ingredient-browser-warning button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #f0e5c9;
+  color: #765b27;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ingredient-browser-warning button:hover {
+  background: #e8d8b2;
+}
+
+/* Dark mode */
+
+:root[data-theme="dark"] .ingredient-progress-info {
+  color: #b4bdae;
+}
+
+:root[data-theme="dark"] .ingredient-progress-info strong {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-progress-track {
+  background: #3b4539;
+}
+
+:root[data-theme="dark"] .ingredient-progress-fill {
+  background: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-browser-warning {
+  border-color: #655637;
+  background: #373124;
+  color: #e3d1a2;
+}
+
+:root[data-theme="dark"] .ingredient-browser-warning button {
+  background: #4a402d;
+  color: #f0dba8;
+}
+
+:root[data-theme="dark"] .ingredient-browser-warning button:hover {
+  background: #5a4d35;
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+  .ingredient-browser-progress {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .ingredient-browser-warning {
+    align-items: flex-start;
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+}
+
+/* =========================================
+   INGREDIENT AUTOCOMPLETE
+========================================= */
+
+.ingredient-input-area {
+  width: 100%;
+  position: relative;
+  z-index: 20;
+}
+
+.ingredient-input-area .ingredient-input-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+/* Suggestions Dropdown */
+
+.ingredient-autocomplete-list {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 285px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #e2e7dc;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(43, 59, 38, 0.14);
+  animation: ingredientSuggestionsIn 0.18s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #bdcbb2 transparent;
+}
+
+.ingredient-autocomplete-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ingredient-autocomplete-list::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #bdcbb2;
+}
+
+/* Suggestions Header */
+
+.ingredient-autocomplete-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px 10px;
+  color: #92998b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ingredient-autocomplete-heading span:last-child {
+  color: #718b65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Suggestion Option */
+
+.ingredient-autocomplete-option {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #344e41;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.ingredient-autocomplete-option:hover:not(:disabled) {
+  background: #edf2e8;
+}
+
+.ingredient-autocomplete-option:focus-visible {
+  outline: 2px solid #9aaf8b;
+  outline-offset: -2px;
+  background: #f3f6ef;
+}
+
+.ingredient-autocomplete-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ingredient-autocomplete-option-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ingredient-autocomplete-option-icon {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #edf2e8;
+  color: #718b65;
+}
+
+.ingredient-autocomplete-note {
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #edf2e8;
+  color: #718b65;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* No Suggestions */
+
+.ingredient-autocomplete-empty {
+  padding: 15px 11px;
+  color: #8b9185;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   INGREDIENT VALIDATION FEEDBACK
+========================================= */
+
+.ingredient-validation-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 4px 0;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ingredient-validation-message > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ingredient-validation-message > span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Checking */
+
+.ingredient-validation-message.checking {
+  border-color: #dce5d5;
+  background: #f5f8f1;
+  color: #607753;
+}
+
+/* Success */
+
+.ingredient-validation-message.success {
+  border-color: #d4e4cb;
+  background: #eff6ea;
+  color: #557547;
+}
+
+/* Unknown Ingredient */
+
+.ingredient-validation-message.unknown {
+  border-color: #eadbb6;
+  background: #fbf6e9;
+  color: #896c32;
+}
+
+/* No Recipes */
+
+.ingredient-validation-message.no-recipes {
+  border-color: #eadbb6;
+  background: #fbf6e9;
+  color: #896c32;
+}
+
+/* Network Error */
+
+.ingredient-validation-message.network-error {
+  border-color: #efd0cc;
+  background: #fff4f2;
+  color: #ad5d52;
+}
+
+/* Duplicate */
+
+.ingredient-validation-message.duplicate {
+  border-color: #e2e6dc;
+  background: #f5f6f2;
+  color: #747b6c;
+}
+
+/* Retry Validation */
+
+.ingredient-validation-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(173, 93, 82, 0.25);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.55);
+  color: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ingredient-validation-retry:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.ingredient-validation-retry:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Shared Loading Icon */
+
+.ingredient-loading-icon {
+  flex-shrink: 0;
+  animation: ingredientSpin 2.6s linear infinite !important;
+}
+
+/* Autocomplete Animation */
+
+@keyframes ingredientSuggestionsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   AUTOCOMPLETE AND VALIDATION - DARK MODE
+========================================= */
+
+:root[data-theme="dark"] .ingredient-autocomplete-list {
+  border-color: #3b4539;
+  background: #242b23;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  scrollbar-color: #52634b transparent;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-list::-webkit-scrollbar-thumb {
+  background: #52634b;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-heading {
+  color: #b4bdae;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-heading span:last-child {
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-option {
+  color: #e2eadc;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-option:hover:not(:disabled),
+:root[data-theme="dark"] .ingredient-autocomplete-option:focus-visible {
+  background: #30382d;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-option:focus-visible {
+  outline-color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-option-icon {
+  background: #30382d;
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-note {
+  background: #30382d;
+  color: #a9bd91;
+}
+
+:root[data-theme="dark"] .ingredient-autocomplete-empty {
+  color: #b4bdae;
+}
+
+/* Dark Validation */
+
+:root[data-theme="dark"] .ingredient-validation-message.checking {
+  border-color: #52634b;
+  background: #30382d;
+  color: #c5d9b3;
+}
+
+:root[data-theme="dark"] .ingredient-validation-message.success {
+  border-color: #526b45;
+  background: #293629;
+  color: #b8d4a4;
+}
+
+:root[data-theme="dark"] .ingredient-validation-message.unknown,
+:root[data-theme="dark"] .ingredient-validation-message.no-recipes {
+  border-color: #655637;
+  background: #373124;
+  color: #e3d1a2;
+}
+
+:root[data-theme="dark"] .ingredient-validation-message.network-error {
+  border-color: #704640;
+  background: #382824;
+  color: #efaaa0;
+}
+
+:root[data-theme="dark"] .ingredient-validation-message.duplicate {
+  border-color: #465142;
+  background: #30382d;
+  color: #bfc8b8;
+}
+
+:root[data-theme="dark"] .ingredient-validation-retry {
+  border-color: #66594a;
+  background: #30382d;
+}
+
+:root[data-theme="dark"] .ingredient-validation-retry:hover:not(:disabled) {
+  background: #3b4539;
+}
+
+/* =========================================
+   VALIDATION RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+  .ingredient-autocomplete-list {
+    max-height: 235px;
+  }
+
+  .ingredient-autocomplete-option {
+    min-height: 41px;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .ingredient-validation-message {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+
+  .ingredient-validation-retry {
+    margin-inline-start: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-autocomplete-list {
+    animation: none;
+  }
+
+  .ingredient-loading-icon {
+    animation: ingredientSpin 2.6s linear infinite !important;
+  }
+}
+
+/* =========================================
+   KEEP AUTOCOMPLETE INSIDE ITS CONTAINER
+========================================= */
+
+.ingredient-autocomplete-list {
+  max-height: 235px !important;
+  overflow-y: auto !important;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  border-radius: 14px;
+}
+
+.ingredient-autocomplete-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ingredient-autocomplete-list::-webkit-scrollbar-thumb {
+  background: #b8c9ad;
+  border-radius: 10px;
+}
+
+.ingredient-autocomplete-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================================
+   RIGHT-TO-LEFT — ARABIC LANGUAGE
+========================================= */
+
+/* Main ingredient section */
+
+.ingredient-section[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-input-wrapper {
+  direction: rtl;
+  padding: 9px 18px 9px 10px;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-input {
+  direction: auto;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-error {
+  text-align: right;
+}
+
+/* Pantry header */
+
+.ingredient-section[dir="rtl"] .pantry-header {
+  direction: rtl;
+}
+
+.ingredient-section[dir="rtl"] .pantry-title {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .pantry-header-actions {
+  direction: rtl;
+}
+
+.ingredient-section[dir="rtl"] .browse-ingredients-btn,
+.ingredient-section[dir="rtl"] .clear-ingredients-btn {
+  direction: rtl;
+}
+
+/* Pantry ingredients */
+
+.ingredient-section[dir="rtl"] .ingredients-list {
+  direction: rtl;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-tag {
+  direction: rtl;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Find recipes buttons */
+
+.ingredient-section[dir="rtl"] .find-recipes-btn,
+.ingredient-section[dir="rtl"] .compact-search-submit {
+  direction: rtl;
+}
+
+/* Autocomplete */
+
+.ingredient-section[dir="rtl"] .ingredient-autocomplete-list {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-autocomplete-heading {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-autocomplete-option {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-autocomplete-option-main {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-autocomplete-empty {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Validation messages */
+
+.ingredient-section[dir="rtl"] .ingredient-validation-message {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-section[dir="rtl"] .ingredient-validation-retry {
+  direction: rtl;
+}
+
+/* Browse Ingredients modal */
+
+.ingredient-browser-modal[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-header {
+  direction: rtl;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-heading {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-heading > div:last-child {
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-search {
+  direction: rtl;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-search input {
+  direction: auto;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-summary {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-list {
+  direction: rtl;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-option {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-option-name {
+  direction: auto;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-state {
+  direction: rtl;
+  text-align: center;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-footer {
+  direction: rtl;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-browser-warning {
+  direction: rtl;
+  text-align: right;
+}
+
+.ingredient-browser-modal[dir="rtl"] .ingredient-progress-info {
+  direction: rtl;
+}
+
+/* =========================================
+   RTL — MOBILE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 576px) {
+  .ingredient-section[dir="rtl"] .ingredient-input-wrapper {
+    padding: 8px 9px;
+  }
+
+  .ingredient-section[dir="rtl"] .pantry-header {
+    align-items: flex-start !important;
+  }
+
+  .ingredient-section[dir="rtl"] .pantry-header-actions {
+    justify-content: space-between;
+  }
+
+  .ingredient-section[dir="rtl"] .ingredient-validation-retry {
+    margin-inline-start: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ingredient-browser-modal[dir="rtl"] .ingredient-browser-summary {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .ingredient-browser-modal[dir="rtl"] .ingredient-browser-list {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .ingredient-browser-modal[dir="rtl"] .ingredient-browser-footer {
+    justify-content: flex-start;
+  }
+
+  .ingredient-browser-modal[dir="rtl"] .ingredient-browser-warning {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
 }

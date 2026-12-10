@@ -1,9 +1,13 @@
+/* =========================================
+   CHEFBOOK - FOOTER
+========================================= */
 
 .footer {
   width: 100%;
   margin-top: auto;
   background-color: var(--color-beige);
   color: var(--color-text);
+  direction: inherit;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -18,12 +22,13 @@
   gap: 30px;
 }
 
-/* BRAND LEFT */
+/* BRAND */
 
 .footer-brand {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  text-align: start;
 }
 
 .footer-logo {
@@ -32,18 +37,23 @@
   font-size: 23px;
   font-weight: 700;
   color: var(--color-primary-dark);
+  text-decoration: none;
 }
 
 .footer-brand p {
   color: var(--color-text-light);
   font-size: 12px;
+  text-align: start;
+  line-height: 1.7;
 }
 
-/* LINKS RIGHT */
+/* NAVIGATION LINKS */
 
 .footer-links {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 28px;
 }
 
@@ -51,6 +61,8 @@
   color: var(--color-text-light);
   font-size: 13px;
   font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -72,7 +84,70 @@
   font-size: 11px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RIGHT TO LEFT - ARABIC
+========================================= */
+
+:root[dir='rtl'] .footer {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .footer-container {
+  direction: rtl;
+}
+
+:root[dir='rtl'] .footer-brand {
+  align-items: flex-start;
+  text-align: right;
+}
+
+:root[dir='rtl'] .footer-logo,
+:root[dir='rtl'] .footer-brand p {
+  text-align: right;
+}
+
+:root[dir='rtl'] .footer-links {
+  direction: rtl;
+  justify-content: flex-start;
+}
+
+:root[dir='rtl'] .footer-bottom {
+  direction: rtl;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+:root[data-theme='dark'] .footer {
+  background-color: #242B23;
+}
+
+:root[data-theme='dark'] .footer-logo {
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .footer-links a:hover {
+  color: #A9BD91;
+}
+
+:root[data-theme='dark'] .footer-bottom {
+  border-top-color: rgba(169, 189, 145, 0.16);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .footer-container {
+    gap: 22px;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+}
 
 @media (max-width: 600px) {
   .footer-container {
@@ -82,8 +157,20 @@
     gap: 20px;
   }
 
+  .footer-brand {
+    align-items: flex-start;
+  }
+
   .footer-links {
-    gap: 22px;
+    gap: 15px 22px;
     flex-wrap: wrap;
+  }
+
+  :root[dir='rtl'] .footer-container {
+    align-items: flex-start;
+  }
+
+  :root[dir='rtl'] .footer-brand {
+    align-items: flex-start;
   }
 }

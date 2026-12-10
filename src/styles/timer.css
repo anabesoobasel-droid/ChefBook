@@ -117,6 +117,7 @@
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.55;
   }
@@ -309,5 +310,94 @@
 
   .timer.is-finished .timer-time {
     animation: none;
+  }
+}
+
+/* =========================================
+   CHEFBOOK - TIMER RTL / ARABIC SUPPORT
+========================================= */
+
+.timer[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Heading */
+
+.timer[dir='rtl'] .timer-heading {
+  direction: rtl;
+}
+
+.timer[dir='rtl'] .timer-heading > div {
+  text-align: right;
+}
+
+.timer[dir='rtl'] .timer-heading h3,
+.timer[dir='rtl'] .timer-heading p {
+  text-align: right;
+}
+
+/* Clock */
+
+.timer[dir='rtl'] .timer-clock {
+  direction: ltr;
+}
+
+.timer[dir='rtl'] .timer-time {
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0;
+}
+
+.timer[dir='rtl'] .timer-state {
+  direction: rtl;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Status */
+
+.timer[dir='rtl'] .timer-status {
+  direction: rtl;
+  text-align: center;
+}
+
+/* Duration Controls */
+
+.timer[dir='rtl'] .timer-duration {
+  direction: rtl;
+}
+
+.timer[dir='rtl'] .timer-duration-value {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
+/* Suggested Duration */
+
+.timer[dir='rtl'] .timer-suggestion {
+  direction: rtl;
+  text-align: center;
+}
+
+/* Start / Pause / Reset */
+
+.timer[dir='rtl'] .timer-actions {
+  direction: rtl;
+}
+
+.timer[dir='rtl'] .timer-btn {
+  direction: rtl;
+}
+
+/* Responsive RTL */
+
+@media (max-width: 600px) {
+  .timer[dir='rtl'] .timer-actions {
+    flex-direction: row;
+  }
+
+  .timer[dir='rtl'] .timer-btn {
+    flex: 1 1 30%;
   }
 }
