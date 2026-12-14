@@ -221,6 +221,10 @@
   background: var(--color-beige);
 }
 
+.floating-icon svg {
+  transform: translateY(9px);
+}
+
 .hero-floating-card strong {
   color: var(--color-text);
   font-size: 11px;
