@@ -1,13 +1,27 @@
 
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
 
-async function fetchRecipes(endpoint) {
-  const response = await fetch(`${BASE_URL}/${endpoint}`);
+const REQUEST_TIMEOUT_MS = 15000;
 
+async function fetchRecipes(endpoint) {
+  let response;
+  try {
+    response = await fetch(`${BASE_URL}/${endpoint}`, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (error?.name === "TimeoutError") {
+      throw new Error(
+        "The recipe service took too long to answer. Please try again."
+      );
+    }
+    throw new Error(
+      "Could not reach the recipe service. Check your connection and try again."
+    );
+  }
   if (!response.ok) {
     throw new Error("Something went wrong. Please try again.");
   }
-
   return await response.json();
 }
 
